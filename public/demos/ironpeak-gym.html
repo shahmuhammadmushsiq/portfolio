@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IronPeak Gym | Strength, Cardio &amp; Yoga — Train Stronger Every Day</title>
+<meta name="description" content="IronPeak Gym — a modern fitness club with strength training, cardio, yoga, personal coaching and nutrition plans. First week free. Open 24/7 for members.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IronPeak Gym | Train Stronger Every Day">
+<meta property="og:description" content="Strength, cardio, yoga, personal training and nutrition coaching — all under one roof. First week free.">
+<meta name="theme-color" content="#0d0d0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0f'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='%23c6f232' text-anchor='middle'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ExerciseGym","name":"IronPeak Gym","description":"Modern fitness club: strength training, cardio, yoga, personal training and nutrition coaching.","priceRange":"$29 - $79"}</script>
+<style>
+:root{
+  --ink:#0d0d0f; --ink2:#141416; --panel:#18181b; --line:#26262b;
+  --volt:#c6f232; --volt-d:#a8d61e; --paper:#f4f4f0; --mut:#9a9aa2; --mut2:#6d6d75;
+  --white:#ffffff; --max:1120px; --rad:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--ink);color:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.disp{font-family:'Archivo','Inter',sans-serif;line-height:1.05;letter-spacing:-.01em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--volt)}
+.sec{padding:84px 0}
+section[id]{scroll-margin-top:84px}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(30px,4.4vw,46px);font-weight:900;text-transform:uppercase;margin:12px 0 14px}
+.sec-head p{color:var(--mut);font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:'Archivo',sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;padding:15px 26px;border-radius:999px;transition:transform .15s ease,background .15s ease,color .15s ease}
+.btn.volt{background:var(--volt);color:#101010}
+.btn.volt:hover{background:var(--white);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--white);border:1px solid #3a3a40}
+.btn.ghost:hover{border-color:var(--volt);color:var(--volt)}
+.btn.dark{background:#101010;color:#fff}
+.btn.dark:hover{background:var(--volt);color:#101010}
+/* top strip */
+.topbar{background:var(--volt);color:#101010;font-size:13px;font-weight:600;text-align:center;padding:9px 16px}
+.topbar b{font-weight:800}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(13,13,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Archivo',sans-serif;font-weight:900;font-size:21px;letter-spacing:.02em}
+.logo .mark{width:34px;height:34px;border-radius:9px;background:var(--volt);color:#101010;display:grid;place-items:center;font-size:19px}
+.logo em{font-style:normal;color:var(--volt)}
+nav.main{display:flex;gap:28px}
+nav.main a{font-size:14.5px;font-weight:600;color:#d8d8dc}
+nav.main a:hover{color:var(--volt)}
+.hcta{display:flex;align-items:center;gap:12px}
+.hcta .btn{padding:11px 20px;font-size:14px}
+.burger{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+/* hero */
+.hero{position:relative;min-height:640px;display:flex;align-items:flex-end;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url('https://images.pexels.com/photos/9545914/pexels-photo-9545914.jpeg?auto=compress&cs=tinysrgb&w=1600') center 30%/cover no-repeat}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,15,.55) 0%,rgba(13,13,15,.35) 45%,rgba(13,13,15,.96) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:64px}
+.hero h1{font-size:clamp(44px,7.4vw,88px);font-weight:900;text-transform:uppercase;max-width:760px}
+.hero h1 span{color:var(--volt)}
+.hero p.lead{margin:20px 0 28px;max-width:560px;font-size:18px;color:#e6e6ea}
+.hero .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.hero .stats{display:flex;gap:0;margin-top:52px;border-top:1px solid rgba(255,255,255,.22);padding-top:22px;flex-wrap:wrap}
+.hero .stats div{padding:0 34px 0 0;margin-right:34px;border-right:1px solid rgba(255,255,255,.22)}
+.hero .stats div:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero .stats b{display:block;font-family:'Archivo',sans-serif;font-size:28px;font-weight:900}
+.hero .stats span{font-size:13px;color:#c9c9cf}
+/* marquee */
+.marquee{background:var(--volt);color:#101010;overflow:hidden;white-space:nowrap;padding:13px 0;border-top:1px solid #0d0d0f;border-bottom:1px solid #0d0d0f}
+.marquee .track{display:inline-block;font-family:'Archivo',sans-serif;font-weight:900;font-size:19px;letter-spacing:.06em;text-transform:uppercase;animation:scroll 26s linear infinite}
+.marquee .track span{padding:0 18px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* programs */
+#programs{background:var(--ink)}
+.grid5{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s ease,transform .2s ease}
+.card:hover{border-color:var(--volt);transform:translateY(-3px)}
+.card .ph{height:190px;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.card:hover .ph img{transform:scale(1.05)}
+.card .bd{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:21px;font-weight:800;text-transform:uppercase}
+.card p{color:var(--mut);font-size:15px;flex:1}
+.card .meta{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 11px;border-radius:999px;background:#232327;color:#d8d8dc;border:1px solid #313136}
+.pill.hot{background:var(--volt);color:#101010;border-color:var(--volt)}
+.card .link{font-weight:700;font-size:14px;color:var(--volt)}
+/* why */
+#why{background:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split .ph{border-radius:var(--rad);overflow:hidden;border:1px solid var(--line)}
+.split .ph img{width:100%;height:100%;min-height:380px;object-fit:cover}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:28px}
+.feat>div{display:flex;gap:12px}
+.feat>div>div{flex:1;min-width:0}
+.feat .ic{flex:0 0 40px;width:40px;height:40px;border-radius:11px;background:var(--volt);color:#101010;display:grid;place-items:center;font-size:19px;font-weight:900}
+.feat b{display:block;font-size:15.5px}
+.feat span{font-size:14px;color:var(--mut)}
+/* pricing */
+#pricing{background:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:30px 28px;display:flex;flex-direction:column;position:relative}
+.plan.pop{border-color:var(--volt);background:#1b1e12}
+.plan .tag{position:absolute;top:-13px;left:28px;background:var(--volt);color:#101010;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.plan h3{font-size:20px;font-weight:800;text-transform:uppercase}
+.plan .price{font-family:'Archivo',sans-serif;font-size:52px;font-weight:900;margin:14px 0 2px}
+.plan .price small{font-size:16px;font-weight:700;color:var(--mut)}
+.plan .per{color:var(--mut);font-size:14px;margin-bottom:20px}
+.plan ul{list-style:none;display:grid;gap:11px;margin-bottom:26px;flex:1}
+.plan li{font-size:15px;color:#d8d8dc;display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--volt);font-weight:900}
+.plan li.off{color:var(--mut2)}
+.plan li.off::before{content:"—";color:var(--mut2)}
+.plan .btn{justify-content:center}
+.note{margin-top:18px;color:var(--mut2);font-size:13.5px;text-align:center}
+/* schedule */
+#schedule{background:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--rad);background:var(--panel)}
+table.sched{width:100%;border-collapse:collapse;min-width:760px;font-size:14.5px}
+table.sched th,table.sched td{padding:15px 16px;text-align:left;border-bottom:1px solid var(--line)}
+table.sched tr:last-child td{border-bottom:0}
+table.sched th{background:#1e1e22;font-family:'Archivo',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+table.sched th.today,table.sched td.today{background:rgba(198,242,50,.09)}
+table.sched td:first-child{font-weight:700;white-space:nowrap}
+table.sched td.today{color:var(--volt);font-weight:700}
+.legend{margin-top:14px;color:var(--mut2);font-size:13.5px}
+/* trainers */
+#trainers{background:var(--ink)}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.trainer{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:28px 22px;text-align:center}
+.trainer .av{width:84px;height:84px;border-radius:50%;margin:0 auto 16px;background:#232327;border:2px solid var(--volt);display:grid;place-items:center;font-family:'Archivo',sans-serif;font-size:28px;font-weight:900;color:var(--volt)}
+.trainer h3{font-size:18px;font-weight:800}
+.trainer .role{color:var(--volt);font-size:13.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:6px 0 10px}
+.trainer p{color:var(--mut);font-size:14.5px}
+/* testimonials */
+#reviews{background:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quote{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:28px}
+.quote .stars{color:var(--volt);letter-spacing:2px;font-size:15px;margin-bottom:14px}
+.quote p{font-size:16.5px;color:#e6e6ea}
+.quote footer{margin-top:18px;display:flex;gap:12px;align-items:center}
+.quote .av{width:44px;height:44px;border-radius:50%;background:#232327;border:1px solid #33333a;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--volt)}
+.quote b{display:block;font-size:15px}
+.quote span{font-size:13px;color:var(--mut)}
+/* gallery */
+#gallery{background:var(--ink)}
+.gstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gstrip figure{border-radius:var(--rad);overflow:hidden;border:1px solid var(--line);position:relative}
+.gstrip img{width:100%;height:260px;object-fit:cover;transition:transform .4s ease}
+.gstrip figure:hover img{transform:scale(1.05)}
+.gstrip figcaption{position:absolute;left:14px;bottom:14px;background:rgba(13,13,15,.85);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700}
+/* join */
+#join{background:var(--volt);color:#101010}
+.join-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.join-grid h2{font-size:clamp(30px,4.4vw,46px);font-weight:900;text-transform:uppercase;margin:10px 0 14px}
+.join-grid .sub{font-size:17px;color:#2b2b12;max-width:480px}
+.contact-list{margin-top:28px;display:grid;gap:14px;font-size:15.5px}
+.contact-list b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#4a4a1e}
+.formcard{background:#fff;border-radius:var(--rad);padding:30px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.formcard h3{font-size:22px;font-weight:800;color:#101010;margin-bottom:6px}
+.formcard p{font-size:14.5px;color:#55555c;margin-bottom:20px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#22222a}
+.field input,.field select{width:100%;padding:13px 14px;border:1px solid #d5d5da;border-radius:10px;font:inherit;font-size:15px;background:#fafaf7}
+.field input:focus,.field select:focus{outline:2px solid var(--volt-d);border-color:var(--volt-d)}
+.formcard .btn{width:100%;justify-content:center}
+.formok{display:none;margin-top:14px;background:#eefad0;border:1px solid #b8e05a;color:#2c4a00;border-radius:10px;padding:13px 15px;font-size:14.5px;font-weight:600}
+.fineprint{margin-top:12px;font-size:12.5px;color:#6d6d75;text-align:center}
+/* footer */
+footer{background:#0a0a0b;border-top:1px solid var(--line);padding:56px 0 28px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px}
+footer h4{font-family:'Archivo',sans-serif;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;color:#fff}
+footer ul{list-style:none;display:grid;gap:10px}
+footer ul a{color:var(--mut);font-size:14.5px}
+footer ul a:hover{color:var(--volt)}
+footer .about p{color:var(--mut);font-size:14.5px;margin-top:14px;max-width:300px}
+footer .bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut2);font-size:13px}
+footer .bottom a{color:var(--mut2)}
+@media (max-width:960px){
+  .grid5{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+  .tgrid{grid-template-columns:repeat(2,1fr)}
+  .qgrid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:32px}
+  .join-grid{grid-template-columns:1fr;gap:36px}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  nav.main,.hcta .btn{display:none}
+  .burger{display:block}
+  nav.main.open{display:flex;position:absolute;top:68px;left:0;right:0;background:#101012;flex-direction:column;padding:18px 24px 22px;gap:16px;border-bottom:1px solid var(--line)}
+  .sec{padding:60px 0}
+  .grid5,.gstrip{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .hero{min-height:560px}
+  .hero .stats div{padding:0 18px 0 0;margin-right:18px}
+  .hero .stats b{font-size:22px}
+  .feat{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">🔥 New members train free for 7 days — <b>no card required.</b> Join before Sunday and skip the $25 joining fee.</div>
+
+<header>
+  <div class="wrap hrow">
+    <a class="logo" href="#top" aria-label="IronPeak Gym — home"><span class="mark">I</span>IRON<em>PEAK</em></a>
+    <nav class="main" id="nav" aria-label="Main navigation">
+      <a href="#programs">Programs</a>
+      <a href="#pricing">Membership</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <div class="hcta">
+      <a class="btn volt" href="#join">Join now</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="bg" role="img" aria-label="Modern IronPeak gym floor with racks, ropes and training machines"></div>
+  <div class="wrap">
+    <p class="eyebrow">IronPeak Gym — Est. 2016</p>
+    <h1>Stronger<br>every <span>single day.</span></h1>
+    <p class="lead">A full-size fitness club with serious strength equipment, 38 classes a week, certified coaches and a community that actually shows up. Your first week is free.</p>
+    <div class="cta-row">
+      <a class="btn volt" href="#join">Start your free week →</a>
+      <a class="btn ghost" href="#pricing">See membership</a>
+    </div>
+    <div class="stats">
+      <div><b>4,200+</b><span>Active members</span></div>
+      <div><b>38</b><span>Classes every week</span></div>
+      <div><b>12</b><span>Certified coaches</span></div>
+      <div><b>24/7</b><span>Member access</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Strength</span>•<span>Cardio</span>•<span>Yoga</span>•<span>Personal Training</span>•<span>Nutrition</span>•<span>Recovery</span>•<span>Strength</span>•<span>Cardio</span>•<span>Yoga</span>•<span>Personal Training</span>•<span>Nutrition</span>•<span>Recovery</span>•
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section class="sec" id="programs">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Programs</p>
+      <h2>Train the way you want to train</h2>
+      <p>Five programs, one membership. Every class is led by a certified coach and scaled to your level — beginner or advanced.</p>
+    </div>
+    <div class="grid5">
+      <article class="card">
+        <div class="ph"><img src="https://images.pexels.com/photos/35567437/pexels-photo-35567437/free-photo-of-close-up-view-of-black-dumbbells-in-gym.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Black dumbbells lined up on a rack in the IronPeak strength zone"></div>
+        <div class="bd">
+          <h3>Strength Training</h3>
+          <p>Free weights, racks, platforms and plate-loaded machines. Structured barbell and dumbbell programs that build real, measurable strength.</p>
+          <div class="meta"><span class="pill">60 min</span><span class="pill">All levels</span><span class="pill hot">Most popular</span></div>
+          <a class="link" href="#schedule">See class times →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph"><img src="https://images.pexels.com/photos/12250460/pexels-photo-12250460.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Row of treadmills and cardio machines in a bright modern gym"></div>
+        <div class="bd">
+          <h3>Cardio Zone</h3>
+          <p>Treadmills, rowers, ski ergs and bikes with heart-rate zones on screen. HIIT, endurance and low-impact sessions every day.</p>
+          <div class="meta"><span class="pill">45 min</span><span class="pill">All levels</span></div>
+          <a class="link" href="#schedule">See class times →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph"><img src="https://images.pexels.com/photos/25599832/pexels-photo-25599832/free-photo-of-pilates-tower-in-a-white-room.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Bright, quiet yoga and Pilates studio with mats and equipment"></div>
+        <div class="bd">
+          <h3>Yoga Classes</h3>
+          <p>Slow-flow, power and mobility yoga in a calm studio away from the gym floor. Better movement, better breathing, better recovery.</p>
+          <div class="meta"><span class="pill">50 min</span><span class="pill">All levels</span></div>
+          <a class="link" href="#schedule">See class times →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph"><img src="https://images.pexels.com/photos/32085423/pexels-photo-32085423/free-photo-of-man-lifting-dumbbells-in-a-gym-during-workout.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Coach guiding a member through a dumbbell workout"></div>
+        <div class="bd">
+          <h3>Personal Training</h3>
+          <p>One-on-one coaching with a plan built around your body, your schedule and your goal — fat loss, muscle gain or your first pull-up.</p>
+          <div class="meta"><span class="pill">1-on-1</span><span class="pill">By appointment</span></div>
+          <a class="link" href="#join">Book a free session →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph"><img src="https://images.pexels.com/photos/19150338/pexels-photo-19150338/free-photo-of-bowls-with-salads.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Fresh healthy Buddha bowls with vegetables and grains"></div>
+        <div class="bd">
+          <h3>Nutrition Coaching</h3>
+          <p>No crash diets. Simple, realistic meal plans, protein targets and weekly check-ins that fit your food habits and your budget.</p>
+          <div class="meta"><span class="pill">Weekly check-in</span><span class="pill">All levels</span></div>
+          <a class="link" href="#join">Book a free session →</a>
+        </div>
+      </article>
+      <article class="card" style="background:var(--volt);border-color:var(--volt)">
+        <div class="bd" style="justify-content:center">
+          <h3 style="color:#101010">Not sure where to start?</h3>
+          <p style="color:#2b2b12">Take a free 30-minute intro session. A coach will test your movement, set a baseline and recommend the right program for you.</p>
+          <a class="btn dark" href="#join">Book free intro →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec" id="why">
+  <div class="wrap split">
+    <div class="ph"><img src="https://images.pexels.com/photos/40371847/pexels-photo-40371847/free-photo-of-modern-gym-with-advanced-fitness-equipment.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Spacious IronPeak training floor with modern strength and cardio equipment"></div>
+    <div>
+      <p class="eyebrow">Why IronPeak</p>
+      <h2 style="font-size:clamp(28px,4vw,42px);font-weight:900;text-transform:uppercase;margin:12px 0 14px">A gym built for people who actually train</h2>
+      <p style="color:var(--mut);font-size:17px">No crowds at the racks, no broken machines, no hidden fees. Just a big, clean floor, good equipment and coaches who know your name.</p>
+      <div class="feat">
+        <div><span class="ic">◷</span><div><b>Open 24/7 for members</b><span>Train at 5 AM or midnight — secure key access, always staffed in the daytime.</span></div></div>
+        <div><span class="ic">✓</span><div><b>Certified coaches only</b><span>Every coach holds an accredited certification and re-tests every year.</span></div></div>
+        <div><span class="ic">⬢</span><div><b>2,400 m² of floor space</b><span>Separate strength, cardio, studio and recovery zones — no waiting for a rack.</span></div></div>
+        <div><span class="ic">♥</span><div><b>Recovery included</b><span>Sauna, cold plunge and stretching area are part of every membership.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Membership</p>
+      <h2>Simple pricing, no surprises</h2>
+      <p>Month-to-month, cancel anytime. Every plan starts with a free 7-day trial and a free intro session with a coach.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>Basic</h3>
+        <div class="price">$29<small> /month</small></div>
+        <p class="per">For self-directed training</p>
+        <ul>
+          <li>Full gym floor access</li>
+          <li>Off-peak hours (5 AM – 4 PM)</li>
+          <li>Locker room &amp; showers</li>
+          <li>1 group class per week</li>
+          <li class="off">24/7 access</li>
+          <li class="off">Sauna &amp; recovery zone</li>
+        </ul>
+        <a class="btn ghost" href="#join" data-plan="Basic">Choose Basic</a>
+      </article>
+      <article class="plan pop">
+        <span class="tag">Most popular</span>
+        <h3>Pro</h3>
+        <div class="price">$49<small> /month</small></div>
+        <p class="per">For regular training, 3–5× a week</p>
+        <ul>
+          <li>Everything in Basic</li>
+          <li>24/7 access, all hours</li>
+          <li>Unlimited group classes</li>
+          <li>Sauna &amp; recovery zone</li>
+          <li>Monthly body-composition check</li>
+          <li class="off">1 PT session / month</li>
+        </ul>
+        <a class="btn volt" href="#join" data-plan="Pro">Choose Pro</a>
+      </article>
+      <article class="plan">
+        <h3>Premium</h3>
+        <div class="price">$79<small> /month</small></div>
+        <p class="per">For coaching + full recovery</p>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>1 personal training session / month</li>
+          <li>Nutrition plan + weekly check-in</li>
+          <li>Guest pass every month</li>
+          <li>Priority class booking</li>
+          <li>Towel service included</li>
+        </ul>
+        <a class="btn ghost" href="#join" data-plan="Premium">Choose Premium</a>
+      </article>
+    </div>
+    <p class="note">Prices in USD. No joining fee this week. Students get 15% off with a valid student ID. Pause your membership anytime for up to 4 weeks a year.</p>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="sec" id="schedule">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Class schedule</p>
+      <h2>This week at IronPeak</h2>
+      <p>Drop into any group class on a Pro or Premium plan. Today's column is highlighted — no booking needed for most classes.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="sched" id="schedTable">
+        <thead>
+          <tr><th>Time</th><th data-day="1">Monday</th><th data-day="2">Tuesday</th><th data-day="3">Wednesday</th><th data-day="4">Thursday</th><th data-day="5">Friday</th><th data-day="6">Saturday</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>06:30</td><td>Sunrise Yoga</td><td>HIIT Blast</td><td>Sunrise Yoga</td><td>Strength 101</td><td>HIIT Blast</td><td>Full-Body Circuit</td></tr>
+          <tr><td>08:00</td><td>Strength 101</td><td>Power Yoga</td><td>Barbell Club</td><td>Power Yoga</td><td>Strength 101</td><td>Open Mat Yoga</td></tr>
+          <tr><td>12:15</td><td>Lunch Express HIIT</td><td>Core &amp; Mobility</td><td>Lunch Express HIIT</td><td>Core &amp; Mobility</td><td>Lunch Express HIIT</td><td>—</td></tr>
+          <tr><td>17:30</td><td>Barbell Club</td><td>Spin &amp; Sweat</td><td>Barbell Club</td><td>Spin &amp; Sweat</td><td>Friday Fight Night*</td><td>—</td></tr>
+          <tr><td>19:00</td><td>Power Yoga</td><td>Strength 101</td><td>Power Yoga</td><td>HIIT Blast</td><td>Sunset Yoga</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend">* Friday Fight Night is a coached boxing-fitness session — gloves provided, no sparring. Sunday is a rest day: the gym stays open 24/7 for members, with no staffed classes.</p>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section class="sec" id="trainers">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Trainers</p>
+      <h2>Meet your coaches</h2>
+      <p>Certified, experienced, and on the floor every day — not behind a desk.</p>
+    </div>
+    <div class="tgrid">
+      <article class="trainer">
+        <div class="av">AR</div>
+        <h3>Arif</h3>
+        <p class="role">Head Coach — Strength</p>
+        <p>10 years coaching barbell training. Specialises in beginner strength and powerlifting technique.</p>
+      </article>
+      <article class="trainer">
+        <div class="av">RA</div>
+        <h3>Rafi</h3>
+        <p class="role">HIIT &amp; Conditioning</p>
+        <p>Former track athlete. Runs the morning HIIT classes and the Saturday full-body circuit.</p>
+      </article>
+      <article class="trainer">
+        <div class="av">TA</div>
+        <h3>Tanvir</h3>
+        <p class="role">Yoga &amp; Mobility</p>
+        <p>500-hour certified yoga teacher. Leads sunrise yoga and the mobility program for lifters.</p>
+      </article>
+      <article class="trainer">
+        <div class="av">SH</div>
+        <h3>Shakib</h3>
+        <p class="role">Nutrition Coach</p>
+        <p>Sports nutritionist. Builds realistic meal plans and runs the weekly nutrition check-ins.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Member stories</p>
+      <h2>What members say</h2>
+      <p>Sample member feedback from the IronPeak community.</p>
+    </div>
+    <div class="qgrid">
+      <article class="quote">
+        <div class="stars">★★★★★</div>
+        <p>“I joined for the free week and never left. The 6:30 AM classes changed my whole routine — I am down 9 kg in five months.”</p>
+        <footer><span class="av">MH</span><div><b>Mahmud H.</b><span>Member since 2024 · Pro plan</span></div></footer>
+      </article>
+      <article class="quote">
+        <div class="stars">★★★★★</div>
+        <p>“As a complete beginner I was nervous, but the coaches scaled everything. Three months in, I deadlift my bodyweight.”</p>
+        <footer><span class="av">SR</span><div><b>Sakib R.</b><span>Member since 2025 · Premium plan</span></div></footer>
+      </article>
+      <article class="quote">
+        <div class="stars">★★★★★</div>
+        <p>“The best part is the floor never feels crowded. Even at 6 PM there is always a rack free — and the sauna after is unreal.”</p>
+        <footer><span class="av">NA</span><div><b>Nabil A.</b><span>Member since 2023 · Pro plan</span></div></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec" id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Inside the gym</p>
+      <h2>Take a look around</h2>
+    </div>
+    <div class="gstrip">
+      <figure><img src="https://images.pexels.com/photos/8611295/pexels-photo-8611295.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Black kettlebells lined up on the gym floor"><figcaption>Kettlebell zone</figcaption></figure>
+      <figure><img src="https://images.pexels.com/photos/4162451/pexels-photo-4162451.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Dumbbell rack with a full range of weights"><figcaption>Free-weights floor</figcaption></figure>
+      <figure><img src="https://images.pexels.com/photos/6389067/pexels-photo-6389067.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Wooden gymnastic rings hanging in the functional training area"><figcaption>Functional area</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="sec" id="join">
+  <div class="wrap join-grid">
+    <div>
+      <p class="eyebrow" style="color:#101010">Join IronPeak</p>
+      <h2>Your first week is free.</h2>
+      <p class="sub">Fill in the form and we will call you within one working day to book your free intro session. No payment, no pressure.</p>
+      <div class="contact-list">
+        <div><b>Visit us</b>14 Fitness Avenue, Gulshan-1, Dhaka 1212</div>
+        <div><b>Call / WhatsApp</b>+880 1XXX-XXXXXX</div>
+        <div><b>Hours</b>Staffed: 5 AM – 11 PM daily · Members: 24/7</div>
+      </div>
+    </div>
+    <div class="formcard">
+      <h3>Claim your free week</h3>
+      <p>Takes less than a minute. We only use your details to book your visit.</p>
+      <form id="joinForm" novalidate>
+        <div class="frow">
+          <div class="field">
+            <label for="fname">Full name</label>
+            <input id="fname" name="name" type="text" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="fphone">Phone</label>
+            <input id="fphone" name="phone" type="tel" placeholder="+880 1X-XXXXXXX" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fplan">Choose a plan to try</label>
+          <select id="fplan" name="plan">
+            <option value="Basic">Basic — $29/month</option>
+            <option value="Pro" selected>Pro — $49/month</option>
+            <option value="Premium">Premium — $79/month</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fgoal">Your main goal (optional)</label>
+          <select id="fgoal" name="goal">
+            <option>Build muscle</option>
+            <option>Lose fat</option>
+            <option>Get fit &amp; healthy</option>
+            <option>Learn proper technique</option>
+          </select>
+        </div>
+        <button class="btn volt" type="submit">Claim my free week →</button>
+        <div class="formok" id="formOk">✓ Thanks! Your free week is reserved. Our team will call you within one working day to book your intro session.</div>
+      </form>
+      <p class="fineprint">Demo form — no data is sent anywhere.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="about">
+        <a class="logo" href="#top"><span class="mark">I</span>IRON<em>PEAK</em></a>
+        <p>A modern fitness club for people who train for life — strength, cardio, yoga and coaching under one roof.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#pricing">Membership</a></li>
+          <li><a href="#schedule">Class schedule</a></li>
+          <li><a href="#trainers">Trainers</a></li>
+          <li><a href="#join">Join now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#programs">Strength Training</a></li>
+          <li><a href="#programs">Cardio Zone</a></li>
+          <li><a href="#programs">Yoga Classes</a></li>
+          <li><a href="#programs">Personal Training</a></li>
+          <li><a href="#programs">Nutrition Coaching</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#join">14 Fitness Avenue, Gulshan-1, Dhaka</a></li>
+          <li><a href="#join">+880 1XXX-XXXXXX</a></li>
+          <li><a href="#join">hello@ironpeak.demo</a></li>
+          <li><a href="#join">Staffed 5 AM – 11 PM · Members 24/7</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© <span id="yr">2026</span> IronPeak Gym — Demo concept website. IronPeak Gym is a fictional brand created for portfolio demonstration.</span>
+      <span>Photos: Pexels · <a href="#top">Back to top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* Mobile menu */
+  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕':'☰';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){nav.classList.remove('open');burger.textContent='☰';burger.setAttribute('aria-expanded','false');}
+  });
+  /* Highlight today's column in the schedule (Mon=1 .. Sat=6; Sunday -> no highlight) */
+  var day=new Date().getDay();
+  if(day>=1&&day<=6){
+    document.querySelectorAll('#schedTable [data-day="'+day+'"]').forEach(function(el){el.classList.add('today');});
+    var idx=day; /* th is col idx 1..6 (after Time col) */
+    document.querySelectorAll('#schedTable tbody tr').forEach(function(row){
+      var cell=row.children[idx];
+      if(cell) cell.classList.add('today');
+    });
+  }
+  /* Pricing buttons pre-select the plan in the join form */
+  document.querySelectorAll('[data-plan]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var sel=document.getElementById('fplan');
+      if(sel) sel.value=btn.getAttribute('data-plan');
+    });
+  });
+  /* Join form: front-end only success message */
+  var form=document.getElementById('joinForm'),ok=document.getElementById('formOk');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('fname'),phone=document.getElementById('fphone');
+    if(!name.value.trim()){name.focus();name.style.borderColor='#d33';return;}
+    if(!phone.value.trim()){phone.focus();phone.style.borderColor='#d33';return;}
+    name.style.borderColor='';phone.style.borderColor='';
+    ok.style.display='block';
+    form.querySelector('button[type="submit"]').textContent='Free week reserved ✓';
+    ok.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  /* Footer year */
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

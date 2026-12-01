@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlowSkin Clinic | Dermatology-led skincare, guided by science</title>
+<meta name="description" content="GlowSkin Clinic — a dermatology-led skincare clinic. Acne care, anti-aging, hydration facials, pigmentation and sensitive-skin care, with honest advice and clear pricing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GlowSkin Clinic | Dermatology-led skincare">
+<meta property="og:description" content="Acne care, anti-aging, hydration facials and sensitive-skin care — with honest advice and clear pricing.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#22312a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322312a'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23c19a6b' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GlowSkin Clinic","description":"Dermatology-led skincare clinic demo website."}</script>
+<style>
+:root{
+  --bg:#faf8f3; --ink:#22312a; --ink2:#3c4a43; --mut:#6e7268; --line:#e8e1d4;
+  --sage:#4e7a5f; --sage-d:#385c46; --sage-soft:#eef2ea; --gold:#c19a6b; --gold-d:#8a6435;
+  --card:#fff; --dark:#1c2721;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 10px;color:var(--ink)}
+h1{font-size:52px;font-weight:700;letter-spacing:-.5px}
+h2{font-size:34px;font-weight:700}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 12px}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+section .head{max-width:640px;margin:0 auto 40px;text-align:center}
+section .head p{color:var(--mut);font-size:17px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-d);background:var(--sage-soft);border:1px solid #dfe7db;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.btn{display:inline-block;background:var(--sage-d);color:#fff;font-weight:600;font-size:15px;padding:13px 24px;border-radius:999px;text-decoration:none;border:1px solid var(--sage-d);cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:var(--sage)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.gold:hover{background:#a9855a}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#c9c2b2}
+.btn.ghost:hover{border-color:var(--ink)}
+.link-u{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+/* promo */
+.promo{background:var(--dark);color:#e9e4d8;text-align:center;font-size:14px;padding:9px 16px}
+.promo a{color:#fff;font-weight:600}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:700;text-decoration:none;letter-spacing:-.3px}
+.logo i{color:var(--sage);font-style:normal}
+.logo span{color:var(--gold)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink2)}
+nav a:hover{color:var(--sage-d)}
+.hright{display:flex;align-items:center;gap:14px}
+.hright .btn{padding:10px 18px;font-size:14px}
+.burger{display:none;font-size:26px;cursor:pointer;line-height:1}
+#mt{display:none}
+@media(max-width:860px){
+  nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 24px 18px}
+  nav ul{flex-direction:column;gap:4px}
+  nav a{display:block;padding:10px 0;font-size:17px}
+  .burger{display:block}
+  #mt:checked~nav{display:block}
+  .hright .btn{display:none}
+}
+/* hero */
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero .lead{font-size:18px;color:var(--mut);max-width:520px}
+.acts{display:flex;gap:14px;align-items:center;margin:26px 0 22px;flex-wrap:wrap}
+.trust{display:flex;gap:28px;flex-wrap:wrap}
+.trust b{display:block;font-size:20px;font-family:Fraunces,Georgia,serif}
+.trust span{font-size:13px;color:var(--mut)}
+.hero-img{position:relative}
+.hero-img img{width:100%;height:520px;object-fit:cover;border-radius:20px}
+.badge{position:absolute;left:-18px;bottom:28px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:0 12px 30px rgba(34,49,42,.14);max-width:250px}
+.badge .stars{color:var(--gold);letter-spacing:2px;font-size:15px}
+.badge b{display:block;font-size:15px;margin-top:2px}
+.badge small{color:var(--mut);font-size:13px}
+@media(max-width:860px){
+  h1{font-size:38px}
+  .hero .wrap{grid-template-columns:1fr;gap:32px}
+  .hero-img img{height:340px}
+  .badge{left:12px;bottom:12px}
+  section{padding:52px 0}
+}
+/* treatments */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.tcard img{width:100%;height:190px;object-fit:cover}
+.tcard .tx{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.tcard h3{margin-bottom:6px}
+.tcard p{color:var(--mut);font-size:15px;flex:1}
+.tcard .from{font-size:14px;color:var(--ink2);margin:10px 0 12px}
+.tcard .from b{font-size:17px;color:var(--ink)}
+.tcard a{font-weight:600;color:var(--sage-d);text-decoration:none}
+.tcard a:hover{text-decoration:underline}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tgrid{grid-template-columns:1fr}}
+/* steps */
+.steps{background:var(--sage-soft)}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:step}
+.step{background:var(--card);border:1px solid #dde5d8;border-radius:18px;padding:28px 26px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--sage-d);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:700;margin-bottom:16px}
+.step p{color:var(--mut);font-size:15px}
+@media(max-width:860px){.sgrid{grid-template-columns:1fr}}
+/* pricing */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column}
+.plan.feat{background:var(--dark);color:#f2efe8;border-color:var(--dark)}
+.plan.feat h3,.plan.feat .price{color:#fff}
+.plan.feat p,.plan.feat li{color:#cfd4cc}
+.plan .tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:#fff;padding:5px 10px;border-radius:999px;margin-bottom:14px}
+.plan h3{font-size:22px}
+.plan p{color:var(--mut);font-size:15px}
+.price{font-family:Fraunces,Georgia,serif;font-size:44px;font-weight:700;margin:6px 0 4px}
+.price small{font-family:Inter,sans-serif;font-size:14px;color:var(--mut);font-weight:500}
+.plan ul{list-style:none;margin:14px 0 22px;padding:0;flex:1}
+.plan li{padding:7px 0 7px 26px;position:relative;font-size:15px;border-top:1px solid var(--line)}
+.plan.feat li{border-top-color:#33413a}
+.plan li::before{content:"\2713";position:absolute;left:2px;color:var(--sage);font-weight:700}
+.plan.feat li::before{color:var(--gold)}
+.plan .btn{width:100%;text-align:center}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+/* derm note */
+.note .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.note img{width:100%;height:420px;object-fit:cover;border-radius:20px}
+.note blockquote{margin:0;font-family:Fraunces,Georgia,serif;font-size:26px;line-height:1.4;font-weight:600}
+.note blockquote+div{margin-top:18px}
+.note .who b{display:block}
+.note .who span{color:var(--mut);font-size:14px}
+.note .creds{margin-top:18px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:860px){.note .wrap{grid-template-columns:1fr}.note img{height:300px}}
+/* testimonials */
+.tgrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.quote .stars{color:var(--gold);letter-spacing:3px;margin-bottom:10px}
+.quote p{font-size:15px;color:var(--ink2)}
+.quote .who{display:flex;align-items:center;gap:12px;margin-top:18px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--sage-soft);color:var(--sage-d);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;border:1px solid #dfe7db}
+.quote .who b{display:block;font-size:15px}
+.quote .who span{font-size:13px;color:var(--mut)}
+@media(max-width:860px){.tgrid2{grid-template-columns:1fr}}
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:600;font-size:16px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--sage-d);font-weight:400}
+.faq details[open ] summary::after{content:"\2212"}
+.faq details p{color:var(--mut);font-size:15px;padding:0 0 18px;margin:0}
+/* booking */
+.book{background:var(--dark);color:#f2efe8}
+.book h2{color:#fff}
+.book .head p{color:#c9cfc6}
+.book .wrap2{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;max-width:1120px;margin:0 auto;padding:0 24px}
+.book form{background:#fff;color:var(--ink);border-radius:18px;padding:28px}
+.book label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+.book input,.book select,.book textarea{width:100%;border:1px solid #d8d2c4;border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;margin-bottom:14px;background:#fff}
+.book input:focus,.book select:focus,.book textarea:focus{outline:2px solid var(--sage);outline-offset:1px;border-color:var(--sage)}
+.book .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.book .ok{display:none;background:var(--sage-soft);border:1px solid #cfe0d2;color:var(--sage-d);border-radius:12px;padding:14px 16px;font-size:15px;margin-bottom:14px}
+.book .ok.show{display:block}
+.binfo img{width:100%;height:230px;object-fit:cover;border-radius:16px;margin-bottom:22px}
+.binfo h3{color:#fff}
+.binfo p{color:#c9cfc6;font-size:15px}
+.binfo ul{list-style:none;padding:0;margin:0 0 18px}
+.binfo li{padding:6px 0;color:#e8e6df;font-size:15px}
+.binfo li b{color:var(--gold)}
+@media(max-width:860px){.book .wrap2{grid-template-columns:1fr}.book .row{grid-template-columns:1fr}}
+/* footer */
+footer{background:#141d18;color:#b9beb4;padding:56px 0 28px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer .logo{color:#fff}
+footer h4{color:#fff;font-size:15px;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:9px}
+footer a{color:#b9beb4;text-decoration:none;font-size:14px}
+footer a:hover{color:#fff}
+footer p{font-size:14px}
+.fine{border-top:1px solid #2a362f;margin-top:40px;padding-top:20px;font-size:13px;color:#8b9187;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){footer .cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="promo">New clients: your first skin consultation is complimentary this month. <a href="#book">Book a visit &rarr;</a></div>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#">Glow<i>Skin</i><span>.</span></a>
+  <input type="checkbox" id="mt" aria-label="Toggle menu">
+  <nav>
+   <ul>
+    <li><a href="#treatments">Treatments</a></li>
+    <li><a href="#visit">How a visit works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#book">Contact</a></li>
+   </ul>
+  </nav>
+  <div class="hright">
+   <a class="btn" href="#book">Book a visit</a>
+   <label class="burger" for="mt">&#9776;</label>
+  </div>
+ </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" style="padding-top:56px">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow">Dermatology-led skincare clinic</span>
+   <h1>Skin care, guided by science — not by trends.</h1>
+   <p class="lead">A calm, honest clinic for acne, aging, pigmentation and sensitive skin. We look at your skin first, explain what we find, and only then suggest a plan.</p>
+   <div class="acts">
+    <a class="btn" href="#book">Book a consultation</a>
+    <a class="link-u" href="#treatments">View treatments</a>
+   </div>
+   <div class="trust">
+    <div><b>4.9 / 5</b><span>Average client rating</span></div>
+    <div><b>2,400+</b><span>Consultations done</span></div>
+    <div><b>12 yrs</b><span>Dermatology experience</span></div>
+   </div>
+  </div>
+  <div class="hero-img">
+   <img src="https://port.piqa.my/demo/skincare/pack-vitamin-c-720.webp" alt="Amber glass serum dropper bottle on a pale stone surface" width="720" height="900">
+   <div class="badge">
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <b>&ldquo;Finally, a clinic that explains before it sells.&rdquo;</b>
+    <small>— A client, first consultation</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- TREATMENTS -->
+<section id="treatments" style="padding-top:24px">
+ <div class="wrap">
+  <div class="head">
+   <span class="eyebrow">Treatments</span>
+   <h2>Care for every skin story</h2>
+   <p>Six focused treatments. Every plan starts with a consultation — no treatment is ever pushed on the day.</p>
+  </div>
+  <div class="tgrid">
+   <article class="tcard">
+    <img src="https://port.piqa.my/demo/skincare/tex-gel-1000.webp" alt="Clear gel texture with fine bubbles, close up" loading="lazy" width="1000" height="667">
+    <div class="tx"><h3>Acne Care</h3>
+    <p>For breakouts that keep coming back. We find the trigger — hormones, products, or habits — and build a routine that calms skin instead of stripping it.</p>
+    <div class="from">From <b>$45</b> / session</div>
+    <a href="#book">Book acne consultation &rarr;</a></div>
+   </article>
+   <article class="tcard">
+    <img src="https://port.piqa.my/demo/skincare/tex-serum-drop-1000.webp" alt="Golden serum drop falling from a glass pipette" loading="lazy" width="1000" height="1503">
+    <div class="tx"><h3>Anti-Aging</h3>
+    <p>Fine lines, firmness and dullness, treated gradually. Evidence-based actives and in-clinic care — with realistic timelines, not overnight promises.</p>
+    <div class="from">From <b>$65</b> / session</div>
+    <a href="#book">Book anti-aging consultation &rarr;</a></div>
+   </article>
+   <article class="tcard">
+    <img src="https://port.piqa.my/demo/skincare/tex-cream-1000.webp" alt="Soft white cream swirls, close up" loading="lazy" width="1000" height="1475">
+    <div class="tx"><h3>Hydration Facial</h3>
+    <p>A gentle, deep-hydration facial for dry, tired or dehydrated skin. No harsh scrubs, no downtime — skin leaves calm, soft and visibly rested.</p>
+    <div class="from">From <b>$39</b> / session</div>
+    <a href="#book">Book a hydration facial &rarr;</a></div>
+   </article>
+   <article class="tcard">
+    <img src="https://port.piqa.my/demo/skincare/pack-moisturiser-720.webp" alt="Frosted glass cream jar with white lid on a stone ledge" loading="lazy" width="720" height="900">
+    <div class="tx"><h3>Pigmentation</h3>
+    <p>Dark spots, melasma and uneven tone. We map the pigment first, then combine gentle in-clinic care with sun protection you can actually stick to.</p>
+    <div class="from">From <b>$59</b> / session</div>
+    <a href="#book">Book pigmentation consultation &rarr;</a></div>
+   </article>
+   <article class="tcard">
+    <img src="https://port.piqa.my/demo/skincare/pack-cleanser-720.webp" alt="White pump bottle of gentle cleanser on a warm beige surface" loading="lazy" width="720" height="900">
+    <div class="tx"><h3>Sensitive Skin</h3>
+    <p>For skin that reacts to everything. Patch-tested products, minimal-ingredient routines, and a plan that adds one thing at a time — never five at once.</p>
+    <div class="from">From <b>$45</b> / session</div>
+    <a href="#book">Book sensitive-skin consultation &rarr;</a></div>
+   </article>
+   <article class="tcard">
+    <img src="https://port.piqa.my/demo/skincare/tex-oil-1000.webp" alt="Amber oil droplets of many sizes floating on water, close up" loading="lazy" width="1000" height="1333">
+    <div class="tx"><h3>Hair &amp; Scalp</h3>
+    <p>Thinning, dandruff and itchy scalp. We check the scalp up close, review your routine, and suggest care that fits your hair — not a shelf of products.</p>
+    <div class="from">From <b>$49</b> / session</div>
+    <a href="#book">Book a scalp consultation &rarr;</a></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- HOW A VISIT WORKS -->
+<section class="steps" id="visit">
+ <div class="wrap">
+  <div class="head">
+   <span class="eyebrow">How a visit works</span>
+   <h2>Three steps. No surprises.</h2>
+   <p>Most first visits take about 45 minutes. You leave with a written plan — whether or not you book a treatment.</p>
+  </div>
+  <div class="sgrid">
+   <div class="step"><div class="n">1</div><h3>Talk &amp; look</h3><p>We ask about your skin history, products and habits, then examine your skin closely under good light. No rushed five-minute check.</p></div>
+   <div class="step"><div class="n">2</div><h3>Understand the cause</h3><p>You hear, in plain words, what is likely causing the problem — and what is not. We show you, so you can see it too.</p></div>
+   <div class="step"><div class="n">3</div><h3>A plan you can follow</h3><p>A short, written plan: what to use, what to stop, and when to come back. Treatment is offered only if it genuinely helps.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+ <div class="wrap">
+  <div class="head">
+   <span class="eyebrow">Pricing</span>
+   <h2>Clear prices, before you book</h2>
+   <p>No hidden add-ons. The consultation fee is adjusted against your first treatment if you go ahead.</p>
+  </div>
+  <div class="pgrid">
+   <div class="plan">
+    <h3>Essential</h3>
+    <p>For a first check-up and a simple routine.</p>
+    <div class="price">$49<small> / visit</small></div>
+    <ul>
+     <li>45-minute consultation</li>
+     <li>Skin analysis &amp; written plan</li>
+     <li>Basic routine (3 products or fewer)</li>
+     <li>Follow-up message within 2 weeks</li>
+    </ul>
+    <a class="btn ghost" href="#book">Book Essential</a>
+   </div>
+   <div class="plan feat">
+    <span class="tag">Most popular</span>
+    <h3>Signature</h3>
+    <p>Consultation plus one in-clinic treatment.</p>
+    <div class="price">$89<small> / visit</small></div>
+    <ul>
+     <li>Everything in Essential</li>
+     <li>One in-clinic treatment of your choice</li>
+     <li>Patch test before any active ingredient</li>
+     <li>Priority re-booking within 6 weeks</li>
+     <li>Product samples to try at home</li>
+    </ul>
+    <a class="btn gold" href="#book">Book Signature</a>
+   </div>
+   <div class="plan">
+    <h3>Complete</h3>
+    <p>A full plan with three months of guidance.</p>
+    <div class="price">$149<small> / month</small></div>
+    <ul>
+     <li>Everything in Signature</li>
+     <li>Monthly treatment session</li>
+     <li>Quarterly progress review</li>
+     <li>Direct message access to the clinic</li>
+     <li>10% off recommended products</li>
+    </ul>
+    <a class="btn ghost" href="#book">Book Complete</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- DERMATOLOGIST NOTE -->
+<section class="note" style="padding-top:24px">
+ <div class="wrap">
+  <img src="https://port.piqa.my/demo/skincare/tex-petri-1000.webp" alt="Glass dishes of golden serum and clear gel on a peach surface" loading="lazy" width="1000" height="778">
+  <div>
+   <span class="eyebrow">From the clinic</span>
+   <blockquote>&ldquo;Most skin problems are not solved by buying more products. They are solved by understanding what your skin actually needs — and by stopping what harms it.&rdquo;</blockquote>
+   <div class="who"><b>Dr. Amara Rahman, MD</b><span>Consultant Dermatologist, Founder</span></div>
+   <p class="creds">MBBS, MD (Dermatology) · 12 years in clinical dermatology · Member of the national dermatology association. Dr. Rahman reviews every treatment plan at the clinic personally.</p>
+  </div>
+ </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="stories" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+ <div class="wrap">
+  <div class="head">
+   <span class="eyebrow">Client stories</span>
+   <h2>What a visit feels like</h2>
+   <p>Short notes from clients, shared with permission. Names are shortened for privacy.</p>
+  </div>
+  <div class="tgrid2">
+   <div class="quote">
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <p>&ldquo;I came in with a bag full of products and left with three. My acne calmed down in six weeks — not because of a miracle cream, but because someone finally explained my skin to me.&rdquo;</p>
+    <div class="who"><div class="av">NK</div><div><b>Nusrat K.</b><span>Acne Care · 3 visits</span></div></div>
+   </div>
+   <div class="quote">
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <p>&ldquo;No pressure at all. The doctor said my skin did not need the expensive treatment I asked about, and suggested a simpler plan instead. That honesty is why I stayed.&rdquo;</p>
+    <div class="who"><div class="av">RA</div><div><b>Rahim A.</b><span>Anti-Aging · 5 visits</span></div></div>
+   </div>
+   <div class="quote">
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <p>&ldquo;My skin reacts to almost everything, so I was nervous. They patch-tested first, added one product at a time, and checked in after two weeks. It felt careful, not commercial.&rdquo;</p>
+    <div class="who"><div class="av">SF</div><div><b>Samira F.</b><span>Sensitive Skin · 4 visits</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+ <div class="wrap">
+  <div class="head">
+   <span class="eyebrow">FAQ</span>
+   <h2>Questions, answered plainly</h2>
+   <p>Anything else? Call the clinic or ask in the booking form — a real person replies.</p>
+  </div>
+  <div class="faq">
+   <details>
+    <summary>Do I need a consultation before a treatment?</summary>
+    <p>Yes, for your first visit. It lets us check whether the treatment is right for you — and safe. Returning clients can book most treatments directly.</p>
+   </details>
+   <details>
+    <summary>Will I see results after one session?</summary>
+    <p>Some things, like hydration, show quickly. Most skin concerns — acne, pigmentation, fine lines — improve gradually over 4–12 weeks. We will tell you the honest timeline for your case at the consultation.</p>
+   </details>
+   <details>
+    <summary>Are the products you recommend expensive?</summary>
+    <p>No. We recommend by ingredient, not by brand, and we always offer a budget option alongside a premium one. You are free to buy products anywhere.</p>
+   </details>
+   <details>
+    <summary>Is there any downtime after a treatment?</summary>
+    <p>Most of our treatments have no downtime — you can go back to work the same day. If a treatment does need recovery time, we tell you before you book, not after.</p>
+   </details>
+   <details>
+    <summary>Can I cancel or reschedule?</summary>
+    <p>Yes, free of charge up to 24 hours before your appointment. Call, message, or use the booking form below and we will move it.</p>
+   </details>
+  </div>
+ </div>
+</section>
+
+<!-- BOOKING -->
+<section class="book" id="book">
+ <div class="wrap2">
+  <div>
+   <span class="eyebrow" style="background:#2a3a31;border-color:#3a4a40;color:#d8d2c2">Book a visit</span>
+   <h2>Book your consultation</h2>
+   <p style="color:#c9cfc6">Fill in the form and the clinic will confirm your slot by phone or message, usually within a few hours during opening times.</p>
+   <form id="bk" novalidate>
+    <div class="ok" id="okmsg">Thank you — your request has been received. The clinic will call or message you shortly to confirm your slot.</div>
+    <div class="row">
+     <div><label for="fname">Full name</label><input id="fname" name="name" type="text" placeholder="Your name" required></div>
+     <div><label for="fphone">Phone</label><input id="fphone" name="phone" type="tel" placeholder="+880 1XXX-XXXXXX" required></div>
+    </div>
+    <div class="row">
+     <div><label for="ftreat">Treatment</label>
+      <select id="ftreat" name="treatment">
+       <option>First consultation</option>
+       <option>Acne Care</option>
+       <option>Anti-Aging</option>
+       <option>Hydration Facial</option>
+       <option>Pigmentation</option>
+       <option>Sensitive Skin</option>
+       <option>Hair &amp; Scalp</option>
+      </select></div>
+     <div><label for="fdate">Preferred date</label><input id="fdate" name="date" type="date"></div>
+    </div>
+    <label for="fmsg">Anything we should know? <span style="font-weight:400;color:var(--mut)">(optional)</span></label>
+    <textarea id="fmsg" name="message" rows="3" placeholder="e.g. My skin is very sensitive, and I am currently using…"></textarea>
+    <button class="btn gold" type="submit" style="width:100%">Request booking</button>
+    <p style="font-size:13px;color:var(--mut);margin:10px 0 0">No payment is taken now. Your details are used only to confirm this booking.</p>
+   </form>
+  </div>
+  <div class="binfo">
+   <img src="https://port.piqa.my/demo/skincare/tex-linen-1000.webp" alt="Soft folds of undyed cream cotton cloth" loading="lazy" width="1000" height="1498">
+   <h3>Visit the clinic</h3>
+   <ul>
+    <li><b>Address:</b> House 12, Road 5, Dhanmondi, Dhaka 1205</li>
+    <li><b>Phone:</b> +880 1700-000000</li>
+    <li><b>Email:</b> hello@glowskin-clinic.example</li>
+    <li><b>Hours:</b> Sat – Thu, 10:00 AM – 8:00 PM · Fri closed</li>
+   </ul>
+   <p>Walk-ins are welcome for consultations when a slot is free, but booked clients are seen first.</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div>
+    <a class="logo" href="#">Glow<i>Skin</i><span>.</span></a>
+    <p style="margin-top:14px">A dermatology-led skincare clinic. Honest advice, clear prices, and care that starts with listening to your skin.</p>
+   </div>
+   <div>
+    <h4>Treatments</h4>
+    <ul>
+     <li><a href="#treatments">Acne Care</a></li>
+     <li><a href="#treatments">Anti-Aging</a></li>
+     <li><a href="#treatments">Hydration Facial</a></li>
+     <li><a href="#treatments">Pigmentation</a></li>
+     <li><a href="#treatments">Sensitive Skin</a></li>
+     <li><a href="#treatments">Hair &amp; Scalp</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Clinic</h4>
+    <ul>
+     <li><a href="#visit">How a visit works</a></li>
+     <li><a href="#pricing">Pricing</a></li>
+     <li><a href="#stories">Client stories</a></li>
+     <li><a href="#faq">FAQ</a></li>
+     <li><a href="#book">Book a visit</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Contact</h4>
+    <ul>
+     <li><a href="tel:+8801700000000">+880 1700-000000</a></li>
+     <li><a href="mailto:hello@glowskin-clinic.example">hello@glowskin-clinic.example</a></li>
+     <li><a href="#book">Dhanmondi, Dhaka</a></li>
+     <li><a href="#book">Sat – Thu, 10 AM – 8 PM</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="fine">
+   <span>&copy; <span id="yr">2026</span> GlowSkin Clinic. All rights reserved.</span>
+   <span>Demo website — GlowSkin Clinic is a fictional clinic created to showcase a website design. Photos: Unsplash.</span>
+  </div>
+ </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+// close mobile menu on link tap / Escape
+var mt = document.getElementById('mt');
+document.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click', function(){ mt.checked = false; }); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') mt.checked = false; });
+// FAQ: one open at a time
+document.querySelectorAll('.faq details').forEach(function(d){
+  d.addEventListener('toggle', function(){
+    if(d.open){ document.querySelectorAll('.faq details').forEach(function(o){ if(o !== d) o.open = false; }); }
+  });
+});
+// booking form: front-end confirmation only (no backend on this demo)
+document.getElementById('bk').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('fname'), phone = document.getElementById('fphone');
+  var ok = true;
+  [name, phone].forEach(function(f){ if(!f.value.trim()){ f.style.borderColor = '#c0392b'; ok = false; } else { f.style.borderColor = '#d8d2c4'; } });
+  if(!ok) return;
+  document.getElementById('okmsg').classList.add('show');
+  document.getElementById('okmsg').scrollIntoView({behavior:'smooth', block:'center'});
+  this.reset();
+});
+</script>
+</body>
+</html>

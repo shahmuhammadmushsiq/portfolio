@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seaside Pearl Resort | Beachfront Luxury Stay</title>
+<meta name="description" content="Seaside Pearl Resort — a beachfront escape with sea-view rooms, an infinity pool, spa and ocean-side dining. Check availability and plan your stay.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seaside Pearl Resort | Beachfront Luxury Stay">
+<meta property="og:description" content="Sea-view rooms, an infinity pool, spa and ocean-side dining — right on the sand.">
+<meta name="theme-color" content="#0e3a38">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e3a38'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23c2a15c' text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Seaside Pearl Resort","description":"Beachfront resort with sea-view rooms, infinity pool, spa and ocean-side dining."}</script>
+<style>
+:root{
+  --ink:#123332; --sea:#0e3a38; --sea2:#17605c; --sand:#f6f1e7; --cream:#fffdf8;
+  --gold:#c2a15c; --gold-d:#a98747; --mut:#5d6f6c; --line:#e6ded0; --white:#fff;
+  --shadow:0 18px 44px rgba(18,51,50,.12); --r:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.15}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:600;color:var(--gold-d)}
+.sec{padding:88px 0}
+.sec h2{font-size:clamp(28px,4vw,42px);margin:10px 0 12px}
+.sec .lead{color:var(--mut);max-width:640px;font-size:17px}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+/* promo bar */
+.promo{background:var(--sea);color:#dcebe8;font-size:13px;letter-spacing:.04em;text-align:center;padding:9px 16px}
+.promo b{color:#f3e3bb;font-weight:600}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,253,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+header.scrolled{box-shadow:0 8px 30px rgba(18,51,50,.10)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:'Playfair Display',Georgia,serif;font-size:24px;font-weight:700;letter-spacing:.02em}
+.logo span{color:var(--gold-d)}
+.logo small{display:block;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--mut);font-weight:500;margin-top:-3px}
+.nav-links{display:flex;gap:30px;align-items:center;list-style:none;font-size:15px;font-weight:500}
+.nav-links a{padding:6px 0;border-bottom:2px solid transparent}
+.nav-links a:hover{border-color:var(--gold);color:var(--sea)}
+.btn{display:inline-block;background:var(--sea);color:#fff;font-weight:600;font-size:15px;padding:12px 26px;border-radius:999px;border:1px solid var(--sea);cursor:pointer;transition:.2s;font-family:inherit}
+.btn:hover{background:var(--sea2);border-color:var(--sea2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.gold:hover{background:var(--gold-d);border-color:var(--gold-d)}
+.btn.ghost{background:transparent;color:var(--sea)}
+.btn.ghost:hover{background:#eef3f1}
+.btn.sm{padding:9px 20px;font-size:14px}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px}
+
+/* hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;color:#fff;overflow:hidden;background:#0b2b29}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,25,.55),rgba(6,26,25,.25) 45%,rgba(6,26,25,.72))}
+.hero-in{position:relative;z-index:2;text-align:center;padding:120px 24px 170px;max-width:860px;margin:0 auto}
+.hero h1{font-size:clamp(40px,6.4vw,72px);margin:14px 0 16px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero p{font-size:clamp(16px,2vw,20px);color:#e9f2ef;max-width:620px;margin:0 auto 30px}
+.hero .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.75)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.14)}
+.hero-meta{margin-top:34px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap;font-size:14px;letter-spacing:.05em;color:#d8e6e2}
+.hero-meta b{color:#fff;font-size:17px}
+.hero-meta span{display:flex;align-items:center;gap:8px}
+
+/* booking */
+.booking{position:relative;z-index:3;margin-top:-72px}
+.book-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:26px 28px}
+.book-card h3{font-size:22px;margin-bottom:4px}
+.book-card .sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+.book-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:14px;align-items:end}
+.field label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.field input,.field select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fbf9f3;border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(194,161,92,.22)}
+.book-out{margin-top:16px;padding:14px 18px;background:var(--sand);border-radius:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.book-out .tot{font-size:15px;color:var(--mut)}
+.book-out .tot b{font-size:24px;color:var(--ink);font-family:'Playfair Display',serif}
+.book-out .per{font-size:13px;color:var(--mut)}
+.book-note{font-size:13px;color:var(--mut);margin-top:10px}
+.book-ok{display:none;margin-top:14px;padding:14px 18px;background:#e7f3ec;border:1px solid #bcdcc6;color:#205c38;border-radius:12px;font-size:15px}
+
+/* rooms */
+.rooms{background:#fff}
+.room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.room{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--cream);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.room:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.room .ph{aspect-ratio:4/3;overflow:hidden;background:#dfe7e4}
+.room .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.room:hover .ph img{transform:scale(1.05)}
+.room .bd{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.room h3{font-size:23px}
+.room .size{font-size:13px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin:6px 0 12px}
+.room ul{list-style:none;margin-bottom:18px;flex:1}
+.room li{padding:6px 0 6px 26px;position:relative;font-size:15px;color:#33463f}
+.room li::before{content:"✓";position:absolute;left:0;color:var(--gold-d);font-weight:700}
+.room .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.room .price{font-size:14px;color:var(--mut)}
+.room .price b{font-size:26px;color:var(--ink);font-family:'Playfair Display',serif}
+.room .price span{display:block;font-size:12px}
+
+/* amenities */
+.amen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.amen{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.amen .ic{width:52px;height:52px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.amen .ic svg{width:26px;height:26px;stroke:var(--sea);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.amen h3{font-size:20px;margin-bottom:6px}
+.amen p{color:var(--mut);font-size:15px}
+
+/* gallery */
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.gal-grid figure{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:#dfe7e4;position:relative}
+.gal-grid figure.wide{grid-column:span 2;aspect-ratio:auto;min-height:260px}
+.gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal-grid figure:hover img{transform:scale(1.04)}
+.gal-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;background:linear-gradient(transparent,rgba(6,26,25,.75));color:#fff;font-size:14px;letter-spacing:.04em}
+.lightbox{position:fixed;inset:0;background:rgba(6,20,19,.9);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1000px,94vw);max-height:86vh;border-radius:12px}
+.lightbox .x{position:absolute;top:18px;right:22px;color:#fff;font-size:34px;background:none;border:0;cursor:pointer}
+
+/* testimonials */
+.testi{background:var(--sand)}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.t-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.t-card .stars{color:var(--gold);letter-spacing:3px;font-size:17px;margin-bottom:12px}
+.t-card p{font-size:16px;font-style:italic;color:#33463f}
+.t-card .who{margin-top:16px;font-size:14px;color:var(--mut)}
+.t-card .who b{color:var(--ink);font-size:15px}
+
+/* location */
+.loc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;margin-top:44px;align-items:start}
+.loc-grid>*{min-width:0}
+.loc-card dd{overflow-wrap:anywhere}
+.loc-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.loc-card h3{font-size:22px;margin-bottom:14px}
+.loc-card dl{display:grid;grid-template-columns:110px 1fr;gap:10px 14px;font-size:15px}
+.loc-card dt{color:var(--mut)}
+.loc-card dd{font-weight:500}
+.howto{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.howto li{list-style:none;padding:7px 0 7px 28px;position:relative;font-size:15px;color:#33463f}
+.howto li::before{content:"→";position:absolute;left:0;color:var(--gold-d);font-weight:700}
+.map-ph{border-radius:var(--r);overflow:hidden;position:relative;min-height:340px;background:#dfe7e4}
+.map-ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.map-pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-100%);text-align:center;z-index:2}
+.map-pin .dot{width:18px;height:18px;background:var(--gold);border:3px solid #fff;border-radius:50%;margin:0 auto;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.map-pin .tag{margin-top:8px;background:var(--sea);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;white-space:nowrap}
+
+/* CTA band */
+.band{background:var(--sea);color:#fff;text-align:center;padding:72px 24px}
+.band h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+.band p{color:#cfe0db;max-width:520px;margin:0 auto 26px}
+
+/* footer */
+footer{background:#0a2b29;color:#b9cdc9;padding:64px 0 28px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:36px}
+footer h4{color:#fff;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none}
+footer li{margin-bottom:9px;font-size:15px}
+footer a:hover{color:#fff}
+.f-logo{font-family:'Playfair Display',serif;font-size:24px;color:#fff;font-weight:700}
+.f-logo span{color:var(--gold)}
+.f-about{font-size:15px;margin:12px 0 16px;max-width:300px}
+.news{display:flex;gap:8px}
+.news input{flex:1;font:inherit;font-size:14px;padding:10px 12px;border-radius:999px;border:1px solid #2c4f4c;background:#103936;color:#eaf3f0;outline:none;min-width:0}
+.news input::placeholder{color:#7fa09a}
+.news-done{display:none;margin-top:10px;font-size:14px;color:#9fd8b4}
+.f-bot{border-top:1px solid #1d443f;margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#8aa79f}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .book-grid{grid-template-columns:1fr 1fr}
+  .room-grid,.amen-grid,.t-grid{grid-template-columns:1fr 1fr}
+  .gal-grid{grid-template-columns:1fr 1fr}
+  .gal-grid figure.wide{grid-column:span 2}
+  .loc-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .sec{padding:64px 0}
+  .nav-links{position:absolute;top:70px;left:0;right:0;background:var(--cream);flex-direction:column;align-items:flex-start;padding:18px 24px 22px;gap:16px;border-bottom:1px solid var(--line);display:none;box-shadow:0 18px 30px rgba(18,51,50,.12)}
+  .nav-links.open{display:flex}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .book-grid{grid-template-columns:1fr}
+  .room-grid,.amen-grid,.t-grid,.gal-grid{grid-template-columns:1fr}
+  .gal-grid figure.wide{grid-column:span 1;min-height:0}
+  .f-grid{grid-template-columns:1fr}
+  .hero-in{padding:96px 20px 150px}
+}
+</style>
+</head>
+<body>
+<div class="promo">Direct bookings save <b>15%</b> &nbsp;·&nbsp; Free cancellation up to 48 hours before check-in</div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top">Seaside <span>Pearl</span><small>Resort &amp; Spa</small></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#amenities">Amenities</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn sm" href="#book">Book Now</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <img class="bg" src="https://images.pexels.com/photos/9400976/pexels-photo-9400976.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Aerial view of Seaside Pearl Resort with pools and palm trees" fetchpriority="high">
+  <div class="hero-in">
+    <p class="eyebrow" style="color:#f3e3bb">Beachfront · Palm Coast</p>
+    <h1>Wake up to the sound of the sea.</h1>
+    <p>Sea-view rooms, an infinity pool, a slow spa and dinner with your feet almost in the sand — all in one quiet bay.</p>
+    <div class="cta-row">
+      <a class="btn gold" href="#book">Check Availability</a>
+      <a class="btn ghost" href="#rooms">Explore Rooms</a>
+    </div>
+    <div class="hero-meta">
+      <span><b>4.9 ★</b> from 1,240 stays</span>
+      <span><b>120 m</b> private beach</span>
+      <span><b>2 min</b> walk to the sand</span>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="book">
+  <div class="wrap">
+    <div class="book-card rv">
+      <h3>Plan your stay</h3>
+      <p class="sub">Pick your dates and room — the price updates instantly. No payment taken here; this is a demo booking.</p>
+      <div class="book-grid">
+        <div class="field"><label for="in">Check-in</label><input type="date" id="in"></div>
+        <div class="field"><label for="out">Check-out</label><input type="date" id="out"></div>
+        <div class="field"><label for="guests">Guests</label>
+          <select id="guests"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option></select>
+        </div>
+        <div class="field"><label for="room">Room</label>
+          <select id="room">
+            <option value="189" data-max="2">Deluxe Sea View — $189 / night</option>
+            <option value="289" data-max="5">Family Suite — $289 / night</option>
+            <option value="429" data-max="6">Beach Villa — $429 / night</option>
+          </select>
+        </div>
+        <button class="btn" id="calcBtn" type="button">See Price</button>
+      </div>
+      <div class="book-out">
+        <div><div class="tot">Estimated total <b id="total">$0</b></div><div class="per" id="breakdown">Select your dates to see the price.</div></div>
+        <button class="btn gold" id="reserveBtn" type="button">Reserve this stay</button>
+      </div>
+      <p class="book-note" id="bookNote">Total includes 10% service charge. Breakfast included in every room.</p>
+      <div class="book-ok" id="bookOk">Thank you! Your request has been noted. This is a demo website, so no real booking was made — the resort team would normally confirm by email within a few hours.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="sec rooms" id="rooms">
+  <div class="wrap">
+    <div class="center rv">
+      <p class="eyebrow">Rooms &amp; Suites</p>
+      <h2>Three ways to stay by the sea</h2>
+      <p class="lead">Every room faces the water, comes with breakfast, and is cleaned daily. Pick the one that fits your trip.</p>
+    </div>
+    <div class="room-grid">
+      <article class="room rv">
+        <div class="ph"><img loading="lazy" src="https://images.pexels.com/photos/34496715/pexels-photo-34496715/free-photo-of-luxury-hotel-room-interior-in-dubai.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Deluxe Sea View room with king bed and ocean view"></div>
+        <div class="bd">
+          <h3>Deluxe Sea View</h3>
+          <p class="size">38 m² · King bed · Sleeps 2</p>
+          <ul><li>Private balcony over the bay</li><li>Rain shower &amp; soaking tub</li><li>Free Wi-Fi &amp; smart TV</li><li>Daily breakfast included</li></ul>
+          <div class="foot"><div class="price"><b>$189</b> / night<span>from, incl. taxes</span></div><button class="btn sm" data-room="189">Select room</button></div>
+        </div>
+      </article>
+      <article class="room rv">
+        <div class="ph"><img loading="lazy" src="https://images.pexels.com/photos/36916378/pexels-photo-36916378/free-photo-of-elegant-hotel-room-interior-with-modern-decor.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Family Suite with separate living area"></div>
+        <div class="bd">
+          <h3>Family Suite</h3>
+          <p class="size">64 m² · King + 2 singles · Sleeps 5</p>
+          <ul><li>Separate living room &amp; kitchenette</li><li>Two bathrooms, garden terrace</li><li>Kids' welcome kit on arrival</li><li>Daily breakfast included</li></ul>
+          <div class="foot"><div class="price"><b>$289</b> / night<span>from, incl. taxes</span></div><button class="btn sm" data-room="289">Select room</button></div>
+        </div>
+      </article>
+      <article class="room rv">
+        <div class="ph"><img loading="lazy" src="https://images.pexels.com/photos/34496702/pexels-photo-34496702/free-photo-of-luxurious-modern-hotel-room-in-mumbai.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Beach Villa bedroom with private plunge pool outside"></div>
+        <div class="bd">
+          <h3>Beach Villa</h3>
+          <p class="size">96 m² · King suite · Sleeps 6</p>
+          <ul><li>Private plunge pool &amp; sun deck</li><li>Direct steps onto the beach</li><li>Outdoor shower &amp; daybed</li><li>Daily breakfast included</li></ul>
+          <div class="foot"><div class="price"><b>$429</b> / night<span>from, incl. taxes</span></div><button class="btn sm" data-room="429">Select room</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="sec" id="amenities" style="background:var(--sand)">
+  <div class="wrap">
+    <div class="center rv">
+      <p class="eyebrow">Amenities</p>
+      <h2>Everything is already here</h2>
+      <p class="lead">No need to leave the bay — eat, swim, rest and work without getting in a car.</p>
+    </div>
+    <div class="amen-grid">
+      <div class="amen rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 16c2 0 2 1.5 4 1.5S8 16 10 16s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M2 12c2 0 2 1.5 4 1.5S8 12 10 12s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M7 9V5a2 2 0 0 1 4 0v4"/><path d="M5 9h8"/></svg></div><h3>Infinity Pool</h3><p>A 30-metre pool that melts into the horizon, open 7 am – 9 pm, with poolside service all day.</p></div>
+      <div class="amen rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21c-4-3.5-7-6.5-7-10a7 7 0 0 1 14 0c0 3.5-3 6.5-7 10z"/><path d="M12 11a2.5 2.5 0 1 0 0-.01"/></svg></div><h3>Spa &amp; Hammam</h3><p>Four treatment rooms, a steam hammam and sunset massages on the deck. Book a slot at check-in.</p></div>
+      <div class="amen rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 11V7M10 7h4"/><path d="M3 21h18"/></svg></div><h3>Pearl Restaurant</h3><p>Coastal dishes, grilled catch of the day and a slow breakfast until 11 am — steps from your room.</p></div>
+      <div class="amen rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M12 4c-2 3-4 4-4 7h8c0-3-2-4-4-7z"/></svg></div><h3>Private Beach</h3><p>120 metres of quiet sand with loungers, umbrellas and a lifeguard on duty from 8 am to sunset.</p></div>
+      <div class="amen rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2"/></svg></div><h3>Fast Wi-Fi</h3><p>Free fibre Wi-Fi across the resort, plus a quiet work lounge with sea views and good coffee.</p></div>
+      <div class="amen rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></div><h3>Gym &amp; Yoga</h3><p>A small 24-hour gym and sunrise yoga on the beach deck, every morning at 7 am. Mats provided.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="center rv">
+      <p class="eyebrow">Gallery</p>
+      <h2>A look around the bay</h2>
+      <p class="lead">Tap any photo to see it larger.</p>
+    </div>
+    <div class="gal-grid">
+      <figure class="wide rv"><img loading="lazy" src="https://images.pexels.com/photos/35215979/pexels-photo-35215979/free-photo-of-luxury-resort-pool-in-tropical-paradise-setting.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Infinity pool surrounded by palm trees"><figcaption>Infinity pool at noon</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="https://images.pexels.com/photos/31377612/pexels-photo-31377612/free-photo-of-tropical-beach-with-coconut-palms-and-ocean-waves.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Palm-lined beach with gentle waves"><figcaption>The private beach</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="https://images.pexels.com/photos/7627408/pexels-photo-7627408.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Plated dishes and wine at Pearl Restaurant"><figcaption>Dinner at Pearl Restaurant</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="https://images.pexels.com/photos/7974839/pexels-photo-7974839.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Resort pool glowing at night"><figcaption>Poolside after dark</figcaption></figure>
+      <figure class="wide rv"><img loading="lazy" src="https://images.pexels.com/photos/35236021/pexels-photo-35236021/free-photo-of-luxurious-seaside-resort-in-bali-with-sun-loungers.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Sun loungers by the sea at the resort"><figcaption>Sun loungers on the terrace</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec testi" id="reviews">
+  <div class="wrap">
+    <div class="center rv">
+      <p class="eyebrow">Guest Reviews</p>
+      <h2>What guests say</h2>
+      <p class="lead">Sample reviews shown for this demo site.</p>
+    </div>
+    <div class="t-grid">
+      <div class="t-card rv"><div class="stars">★★★★★</div><p>“We came for three nights and stayed for six. The villa's plunge pool at sunset is the best seat in the whole bay.”</p><div class="who"><b>Daniel &amp; Priya R.</b> · Beach Villa · March 2026</div></div>
+      <div class="t-card rv"><div class="stars">★★★★★</div><p>“The kids lived in the pool, we lived on the terrace. Breakfast on the balcony every morning — simple, perfect.”</p><div class="who"><b>Marcus T.</b> · Family Suite · January 2026</div></div>
+      <div class="t-card rv"><div class="stars">★★★★★</div><p>“Quiet, clean and genuinely kind staff. I finished a whole book on the beach and did not check my email once.”</p><div class="who"><b>Amelia K.</b> · Deluxe Sea View · February 2026</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Find Us</p>
+      <h2>On a quiet bay, 25 minutes from the airport</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="map-ph rv">
+        <img loading="lazy" src="https://images.pexels.com/photos/261101/pexels-photo-261101.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Palm trees and pool at the resort grounds">
+        <div class="map-pin"><div class="dot"></div><div class="tag">Seaside Pearl Resort</div></div>
+      </div>
+      <div class="loc-card rv">
+        <h3>Visit or call</h3>
+        <dl>
+          <dt>Address</dt><dd>12 Coral Bay Road, Palm Coast</dd>
+          <dt>Phone</dt><dd>+1 (555) 014-8890</dd>
+          <dt>Email</dt><dd>stay@seasidepearl.example</dd>
+          <dt>Check-in</dt><dd>3:00 pm – 10:00 pm</dd>
+          <dt>Check-out</dt><dd>Until 11:00 am</dd>
+        </dl>
+        <ul class="howto">
+          <li>Airport → resort: 25 min by taxi, shuttle on request</li>
+          <li>Beach: 2 min walk from any room</li>
+          <li>Town centre: 10 min walk along the promenade</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="band">
+  <div class="wrap rv">
+    <h2>The sea is waiting.</h2>
+    <p>Rooms for the coming season go quickly. Check your dates now — it takes less than a minute.</p>
+    <a class="btn gold" href="#book">Check Availability</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="f-logo">Seaside <span>Pearl</span></div>
+        <p class="f-about">A small beachfront resort on a quiet bay — sea-view rooms, an infinity pool, spa and ocean-side dining.</p>
+        <p style="font-size:14px;color:#8aa79f">★ 4.9 · 1,240 stays</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="#rooms">Rooms &amp; Suites</a></li><li><a href="#amenities">Amenities</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#reviews">Reviews</a></li></ul>
+      </div>
+      <div>
+        <h4>Resort</h4>
+        <ul><li><a href="#book">Book a stay</a></li><li><a href="#contact">Contact</a></li><li><a href="#contact">Getting here</a></li><li><a href="#book">Cancellation policy</a></li></ul>
+      </div>
+      <div>
+        <h4>Seasonal offers</h4>
+        <p style="font-size:15px;margin-bottom:12px">One email a month — new dates, rates and quiet weeks.</p>
+        <form class="news" id="newsForm"><input type="email" id="newsEmail" placeholder="Your email address" aria-label="Email address" required><button class="btn gold sm" type="submit">Join</button></form>
+        <p class="news-done" id="newsDone">Thanks — you're on the list. (Demo form, nothing was sent.)</p>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Seaside Pearl Resort. All rights reserved.</span>
+      <span>Demo website — sample content made for a portfolio showcase.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer">
+  <button class="x" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  "use strict";
+  /* header shadow + mobile menu */
+  var hdr=document.getElementById('hdr');
+  addEventListener('scroll',function(){hdr.classList.toggle('scrolled',scrollY>8)},{passive:true});
+  var burger=document.getElementById('burger'),nav=document.getElementById('navLinks');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
+
+  /* reveal on scroll */
+  var rvs=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    rvs.forEach(function(el){io.observe(el)});
+    setTimeout(function(){rvs.forEach(function(el){el.classList.add('in')})},2500);
+  } else { rvs.forEach(function(el){el.classList.add('in')}) }
+
+  /* booking calculator */
+  var RATES={189:'Deluxe Sea View',289:'Family Suite',429:'Beach Villa'};
+  var inEl=document.getElementById('in'),outEl=document.getElementById('out'),
+      guestsEl=document.getElementById('guests'),roomEl=document.getElementById('room'),
+      totalEl=document.getElementById('total'),bdEl=document.getElementById('breakdown'),
+      noteEl=document.getElementById('bookNote'),okEl=document.getElementById('bookOk');
+  function iso(d){return d.toISOString().slice(0,10)}
+  var t=new Date(); t.setDate(t.getDate()+7);
+  var t2=new Date(); t2.setDate(t2.getDate()+10);
+  inEl.min=iso(new Date()); inEl.value=iso(t);
+  outEl.min=iso(t); outEl.value=iso(t2);
+  function nights(){var a=new Date(inEl.value+'T00:00:00'),b=new Date(outEl.value+'T00:00:00');return Math.round((b-a)/86400000)}
+  function calc(){
+    okEl.style.display='none';
+    var n=nights(),rate=+roomEl.value,max=+roomEl.selectedOptions[0].dataset.max,
+        g=parseInt(guestsEl.value,10);
+    if(!inEl.value||!outEl.value){bdEl.textContent='Select your dates to see the price.';totalEl.textContent='$0';return}
+    if(n<=0){bdEl.textContent='Check-out must be after check-in.';totalEl.textContent='—';return}
+    if(g>max){noteEl.textContent='Note: '+RATES[rate]+' sleeps up to '+max+' guests — please pick a larger room or fewer guests.';}
+    else{noteEl.textContent='Total includes 10% service charge. Breakfast included in every room.';}
+    var sub=n*rate,tot=Math.round(sub*1.10);
+    totalEl.textContent='$'+tot.toLocaleString('en-US');
+    bdEl.textContent=n+(n===1?' night':' nights')+' × $'+rate+' ('+RATES[rate]+') + 10% service = $'+tot.toLocaleString('en-US');
+  }
+  ['change','input'].forEach(function(ev){[inEl,outEl,guestsEl,roomEl].forEach(function(el){el.addEventListener(ev,calc)})});
+  document.getElementById('calcBtn').addEventListener('click',calc);
+  document.getElementById('reserveBtn').addEventListener('click',function(){
+    calc();
+    if(nights()<=0){bdEl.textContent='Please choose a check-out date after check-in first.';return}
+    okEl.style.display='block';
+    okEl.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  document.querySelectorAll('[data-room]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      roomEl.value=btn.dataset.room; calc();
+      document.getElementById('book').scrollIntoView({behavior:'smooth'});
+    });
+  });
+  calc();
+
+  /* lightbox */
+  var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+  document.querySelectorAll('.gal-grid figure').forEach(function(fig){
+    fig.addEventListener('click',function(){
+      var im=fig.querySelector('img');
+      lbImg.src=im.src; lbImg.alt=im.alt; lb.classList.add('open');
+    });
+  });
+  function closeLb(){lb.classList.remove('open')}
+  document.getElementById('lbClose').addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+  addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
+
+  /* newsletter */
+  document.getElementById('newsForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('newsDone').style.display='block';
+    document.getElementById('newsEmail').value='';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luxe Salon &amp; Spa | Hair, Spa &amp; Nails — Book Your Moment of Calm</title>
+<meta name="description" content="Luxe Salon & Spa — haircut & styling, hair color, spa & massage, manicure & pedicure and bridal packages in one calm, beautiful space. Book online in under a minute.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luxe Salon & Spa | Hair, Spa & Nails">
+<meta property="og:description" content="One calm, beautiful space for hair, spa and nails. Book online in under a minute.">
+<meta property="og:image" content="https://images.pexels.com/photos/17570403/pexels-photo-17570403.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="theme-color" content="#1c1917">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1917'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23c9a15e' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Luxe Salon & Spa","description":"Demo salon & spa website: hair, spa, nails and bridal packages.","telephone":"+1-555-014-8890","address":{"@type":"PostalAddress","streetAddress":"12 Rosewood Lane, Suite 4","addressLocality":"Demo City"},"priceRange":"$$"}</script>
+<style>
+:root{
+  --ink:#1c1917; --ink2:#292524; --paper:#faf7f2; --cream:#f3ede3; --line:#e7dfd2;
+  --gold:#b08d57; --gold-d:#8f6f3e; --sage:#5c6650; --muted:#78716c; --white:#fff;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);font-weight:600}
+.sec{padding:84px 0}
+.sec h2{font-size:clamp(32px,4.4vw,46px);margin:10px 0 12px}
+.sec .lead{color:var(--muted);max-width:640px;font-size:17px}
+.sec-head{text-align:center}
+.sec-head .lead{margin:0 auto}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:13px 26px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--ink);cursor:pointer;transition:.2s}
+.btn:hover{background:var(--gold-d);border-color:var(--gold-d)}
+.btn.gold{background:var(--gold);border-color:var(--gold)}
+.btn.gold:hover{background:var(--gold-d);border-color:var(--gold-d)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.ghost:hover{background:rgba(255,255,255,.14);border-color:#fff}
+/* promo bar */
+.promo{background:var(--ink);color:#e7e5e4;text-align:center;font-size:13.5px;letter-spacing:.04em;padding:9px 16px}
+.promo b{color:#e9c886;font-weight:600}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:var(--serif);font-size:27px;font-weight:700;letter-spacing:.06em}
+.logo span{color:var(--gold-d)}
+nav.main{display:flex;gap:28px;font-size:15px;font-weight:500}
+nav.main a{padding:6px 0;border-bottom:2px solid transparent}
+nav.main a:hover{border-color:var(--gold)}
+.hbtns{display:flex;align-items:center;gap:12px}
+.hbtns .btn{padding:10px 20px}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0}
+/* hero */
+.hero{position:relative;min-height:86vh;display:flex;align-items:center;color:#fff;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background:url("https://images.pexels.com/photos/17570403/pexels-photo-17570403.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover no-repeat, #3f3a35}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.55),rgba(20,16,12,.45) 55%,rgba(20,16,12,.65))}
+.hero .wrap{position:relative;z-index:2;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(44px,7vw,76px);font-weight:600}
+.hero h1 em{font-style:italic;color:#ecd9a8}
+.hero p{max-width:560px;margin:18px auto 28px;font-size:18px;color:#f5f5f4}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.trust{margin-top:34px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap;font-size:14.5px;color:#e7e5e4}
+.trust b{color:#fff}
+.trust .star{color:#e9c886;letter-spacing:.1em}
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:44px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 22px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(28,25,23,.09)}
+.svc .ic{width:52px;height:52px;border-radius:14px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:24px}
+.svc h3{font-size:23px}
+.svc p{font-size:14.5px;color:var(--muted);flex:1}
+.svc .meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.svc .meta b{font-size:16px}
+.svc .meta span{color:var(--muted)}
+/* split band */
+.band{background:var(--ink);color:#f5f5f4}
+.band .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.band h2{color:#fff}
+.band p{color:#d6d3d1;margin:14px 0}
+.band ul{list-style:none;margin:18px 0 26px;display:grid;gap:10px}
+.band li::before{content:"✓";color:#e9c886;margin-right:10px;font-weight:700}
+.band .ph{border-radius:18px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.35)}
+.band .ph img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3.4}
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px 28px;display:flex;flex-direction:column}
+.plan.hot{border:2px solid var(--gold);position:relative;box-shadow:0 16px 36px rgba(176,141,87,.16)}
+.plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:26px}
+.plan .price{font-family:var(--serif);font-size:46px;font-weight:700;margin:8px 0 2px}
+.plan .price small{font-size:16px;font-family:var(--sans);color:var(--muted);font-weight:400}
+.plan ul{list-style:none;margin:20px 0 26px;display:grid;gap:10px;font-size:15px;color:#44403c;flex:1}
+.plan li::before{content:"✓";color:var(--gold-d);margin-right:10px;font-weight:700}
+.plan .btn{text-align:center}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.gal figure{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--cream)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.35s}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.62));color:#fff;font-size:14.5px;font-weight:500}
+/* hours + booking */
+.book-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;margin-top:44px;align-items:start}
+.hours{background:var(--ink);color:#f5f5f4;border-radius:18px;padding:32px 30px}
+.hours h3{color:#fff;font-size:26px;margin-bottom:6px}
+.hours p{color:#d6d3d1;font-size:15px}
+.hours table{width:100%;margin-top:20px;border-collapse:collapse;font-size:15.5px}
+.hours td{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.hours td:last-child{text-align:right;color:#e9c886;font-weight:500}
+.hours .note{margin-top:18px;font-size:14px;color:#a8a29e}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px 30px}
+.form-card h3{font-size:26px;margin-bottom:4px}
+.form-card p{color:var(--muted);font-size:15px;margin-bottom:22px}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frm .full{grid-column:1/-1}
+.frm label{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.frm input,.frm select,.frm textarea{width:100%;padding:12px 14px;border:1px solid #d6d3d1;border-radius:10px;font:inherit;font-size:15px;background:#fff}
+.frm input:focus,.frm select:focus,.frm textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.confirm{display:none;margin-top:18px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:12px;padding:16px 18px;font-size:15px}
+.confirm.show{display:block}
+/* testimonials */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.testi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 26px}
+.testi .stars{color:#d97706;letter-spacing:.14em;font-size:15px}
+.testi p{font-family:var(--serif);font-size:20px;line-height:1.45;margin:12px 0 16px}
+.testi .who{font-size:14px;color:var(--muted)}
+.testi .who b{color:var(--ink)}
+/* faq */
+.faq{max-width:760px;margin:40px auto 0}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;background:none;border:0;padding:18px 22px;font:inherit;font-size:16.5px;font-weight:600;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q .pm{font-size:22px;color:var(--gold-d);flex-shrink:0}
+.faq-a{display:none;padding:0 22px 20px;color:var(--muted);font-size:15.5px}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .pm{transform:rotate(45deg)}
+/* cta */
+.cta-band{position:relative;text-align:center;color:#fff}
+.cta-band::before{content:"";position:absolute;inset:0;background:url("https://images.pexels.com/photos/7598363/pexels-photo-7598363.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover no-repeat,#3f3a35}
+.cta-band::after{content:"";position:absolute;inset:0;background:rgba(20,16,12,.62)}
+.cta-band .wrap{position:relative;z-index:2}
+.cta-band h2{color:#fff}
+.cta-band p{color:#e7e5e4;max-width:520px;margin:12px auto 26px}
+/* footer */
+footer{background:var(--ink);color:#d6d3d1;padding:64px 0 28px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px}
+footer h4{color:#fff;font-family:var(--serif);font-size:20px;margin-bottom:14px}
+footer p,footer li{font-size:14.5px}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a:hover{color:#e9c886}
+.f-brand .logo{color:#fff}
+.f-brand p{margin-top:12px;max-width:280px}
+.f-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:44px;padding-top:22px;font-size:13.5px;color:#a8a29e;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:960px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .band .grid{grid-template-columns:1fr;gap:32px}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .book-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .sec{padding:60px 0}
+  nav.main{display:none;position:absolute;top:66px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 24px 16px}
+  nav.main.open{display:flex}
+  nav.main a{padding:12px 0;border-bottom:1px solid var(--line)}
+  .burger{display:block}
+  .hbtns .btn{display:none}
+  .svc-grid{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr}
+  .frm{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .hero{min-height:78vh}
+}
+</style>
+</head>
+<body>
+<div class="promo">New here? <b>20% off your first visit</b> — mention code <b>WELCOME20</b> when you book.</div>
+<header>
+  <div class="wrap hrow">
+    <a class="logo" href="#top">LUXE<span> · Salon &amp; Spa</span></a>
+    <nav class="main" id="nav" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#booking">Book</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hbtns">
+      <a class="btn" href="#booking">Book now</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#e9c886">Hair · Spa · Nails · Bridal</p>
+    <h1>Where calm<br>meets <em>beautiful.</em></h1>
+    <p>One quiet, beautiful space for great hair, deep rest and nails that finish the look. Walk in busy — walk out lighter.</p>
+    <div class="hero-cta">
+      <a class="btn gold" href="#booking">Book an appointment</a>
+      <a class="btn ghost" href="#services">Explore services</a>
+    </div>
+    <div class="trust">
+      <span><span class="star">★★★★★</span> <b>4.9</b> from 800+ visits</span>
+      <span><b>2,400+</b> happy clients</span>
+      <span>Open <b>7 days</b> a week</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Our services</p>
+      <h2>Everything you need, under one roof</h2>
+      <p class="lead">Five signature services, one team that knows your name. Every visit starts with a consultation — no rush, no pressure.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc">
+        <div class="ic" aria-hidden="true">✂️</div>
+        <h3>Haircut &amp; Styling</h3>
+        <p>Consultation, precision cut, wash and a finish that suits your face — and your real life, not just the mirror.</p>
+        <div class="meta"><b>from $28</b><span>45–60 min</span></div>
+      </article>
+      <article class="svc">
+        <div class="ic" aria-hidden="true">🎨</div>
+        <h3>Hair Color</h3>
+        <p>Balayage, gloss, root touch-ups and full color with gentle, ammonia-free formulas and a strand test first.</p>
+        <div class="meta"><b>from $65</b><span>90–150 min</span></div>
+      </article>
+      <article class="svc">
+        <div class="ic" aria-hidden="true">🪷</div>
+        <h3>Spa &amp; Massage</h3>
+        <p>Hot-stone, aromatherapy and deep-tissue rituals in a quiet, warm room. Leave your phone — and your week — at the door.</p>
+        <div class="meta"><b>from $55</b><span>60 min</span></div>
+      </article>
+      <article class="svc">
+        <div class="ic" aria-hidden="true">💅</div>
+        <h3>Manicure &amp; Pedicure</h3>
+        <p>Classic, gel and spa pedicures with 120+ shades to choose from, finished with a hand massage.</p>
+        <div class="meta"><b>from $38</b><span>45–75 min</span></div>
+      </article>
+      <article class="svc">
+        <div class="ic" aria-hidden="true">👰</div>
+        <h3>Bridal Package</h3>
+        <p>Trial session, wedding-day hair and makeup, and a calm plan for the morning — so you enjoy the day, not manage it.</p>
+        <div class="meta"><b>from $180</b><span>Half day</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US BAND -->
+<section class="sec band">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Why Luxe</p>
+      <h2>A slower kind of salon</h2>
+      <p>We book fewer clients per day on purpose. That means no waiting in a crowded room, no rushed cut, and a stylist who actually remembers how you like your hair.</p>
+      <ul>
+        <li>Certified stylists &amp; therapists, 8+ years average experience</li>
+        <li>Patch &amp; strand test before every color service</li>
+        <li>Clean tools, fresh linen and hypoallergenic products</li>
+        <li>Free herbal tea, fast Wi-Fi and a genuinely quiet room</li>
+      </ul>
+      <a class="btn gold" href="#booking">Reserve your chair</a>
+    </div>
+    <div class="ph"><img src="https://images.pexels.com/photos/35546238/pexels-photo-35546238.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Calm spa treatment room with a massage table dressed in white linen" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Simple pricing</p>
+      <h2>Packages that make sense</h2>
+      <p class="lead">No hidden charges. The price you see is the price you pay — products, consultation and finishing included.</p>
+    </div>
+    <div class="price-grid">
+      <article class="plan">
+        <h3>Essential</h3>
+        <p class="price">$49<small> / visit</small></p>
+        <p style="color:var(--muted);font-size:15px">The regular refresh — in and out, looking great.</p>
+        <ul>
+          <li>Haircut &amp; wash</li>
+          <li>Blow-dry finish</li>
+          <li>Classic manicure</li>
+          <li>Herbal tea &amp; Wi-Fi</li>
+        </ul>
+        <a class="btn" href="#booking">Choose Essential</a>
+      </article>
+      <article class="plan hot">
+        <span class="tag">Most popular</span>
+        <h3>Signature</h3>
+        <p class="price">$99<small> / visit</small></p>
+        <p style="color:var(--muted);font-size:15px">The full reset — hair, nails and an hour of calm.</p>
+        <ul>
+          <li>Everything in Essential</li>
+          <li>60-min aromatherapy massage</li>
+          <li>Gel manicure &amp; spa pedicure</li>
+          <li>Hair gloss treatment</li>
+          <li>Priority booking</li>
+        </ul>
+        <a class="btn gold" href="#booking">Choose Signature</a>
+      </article>
+      <article class="plan">
+        <h3>Luxe Day</h3>
+        <p class="price">$179<small> / visit</small></p>
+        <p style="color:var(--muted);font-size:15px">A whole half-day that is entirely yours.</p>
+        <ul>
+          <li>Everything in Signature</li>
+          <li>Hot-stone massage, 90 min</li>
+          <li>Full color or balayage</li>
+          <li>Facial ritual &amp; head massage</li>
+          <li>Lunch &amp; private lounge</li>
+        </ul>
+        <a class="btn" href="#booking">Choose Luxe Day</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec" id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Inside Luxe</p>
+      <h2>Take a look around</h2>
+      <p class="lead">Warm wood, soft light, clean lines — a space designed to slow you down the moment you walk in.</p>
+    </div>
+    <div class="gal">
+      <figure><img src="https://images.pexels.com/photos/7598363/pexels-photo-7598363.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Warm wooden spa room with a soaking tub and soft lighting" loading="lazy"><figcaption>The spa room</figcaption></figure>
+      <figure><img src="https://images.pexels.com/photos/3993448/pexels-photo-3993448.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Classic brown leather salon chair" loading="lazy"><figcaption>The styling chair</figcaption></figure>
+      <figure><img src="https://images.pexels.com/photos/3997347/pexels-photo-3997347.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Shelves of colorful nail polish bottles" loading="lazy"><figcaption>120+ nail shades</figcaption></figure>
+      <figure><img src="https://images.pexels.com/photos/8789646/pexels-photo-8789646.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Pink flower resting on stacked spa stones" loading="lazy"><figcaption>Small details, everywhere</figcaption></figure>
+      <figure><img src="https://images.pexels.com/photos/6560301/pexels-photo-6560301.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Stack of smooth black hot stones with star anise" loading="lazy"><figcaption>Hot-stone ritual</figcaption></figure>
+      <figure><img src="https://images.pexels.com/photos/6187648/pexels-photo-6187648.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Smooth black spa stones resting on soft fabric" loading="lazy"><figcaption>Ready when you are</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS + BOOKING -->
+<section class="sec" id="booking" style="background:var(--cream)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Visit us</p>
+      <h2>Opening hours &amp; booking</h2>
+      <p class="lead">Book online in under a minute. We confirm every booking by phone or message within 2 working hours.</p>
+    </div>
+    <div class="book-grid">
+      <div class="hours">
+        <h3>Opening hours</h3>
+        <p>Walk-ins welcome when a chair is free — booking guarantees your slot.</p>
+        <table>
+          <tr><td>Monday – Friday</td><td>9:00 AM – 8:00 PM</td></tr>
+          <tr><td>Saturday</td><td>9:00 AM – 6:00 PM</td></tr>
+          <tr><td>Sunday</td><td>10:00 AM – 4:00 PM</td></tr>
+          <tr><td>Public holidays</td><td>11:00 AM – 5:00 PM</td></tr>
+        </table>
+        <p class="note">12 Rosewood Lane, Suite 4 · +1 (555) 014-8890<br>Free parking behind the building.</p>
+      </div>
+      <div class="form-card">
+        <h3>Book an appointment</h3>
+        <p>Pick a service and a time — we will confirm shortly.</p>
+        <form class="frm" id="bookForm" novalidate>
+          <div>
+            <label for="fName">Your name</label>
+            <input id="fName" type="text" placeholder="e.g. Ayesha Rahman" required>
+          </div>
+          <div>
+            <label for="fPhone">Phone</label>
+            <input id="fPhone" type="tel" placeholder="+1 555 000 0000" required>
+          </div>
+          <div>
+            <label for="fService">Service</label>
+            <select id="fService" required>
+              <option value="">Choose a service…</option>
+              <option>Haircut &amp; Styling — from $28</option>
+              <option>Hair Color — from $65</option>
+              <option>Spa &amp; Massage — from $55</option>
+              <option>Manicure &amp; Pedicure — from $38</option>
+              <option>Bridal Package — from $180</option>
+              <option>Signature Package — $99</option>
+              <option>Luxe Day — $179</option>
+            </select>
+          </div>
+          <div>
+            <label for="fDate">Preferred date</label>
+            <input id="fDate" type="date" required>
+          </div>
+          <div>
+            <label for="fTime">Preferred time</label>
+            <select id="fTime" required>
+              <option value="">Choose a time…</option>
+              <option>9:00 AM</option><option>10:30 AM</option><option>12:00 PM</option>
+              <option>2:00 PM</option><option>3:30 PM</option><option>5:00 PM</option><option>6:30 PM</option>
+            </select>
+          </div>
+          <div>
+            <label for="fNotes">Anything we should know? <span style="text-transform:none;font-weight:400">(optional)</span></label>
+            <input id="fNotes" type="text" placeholder="Allergies, occasion, preferred stylist…">
+          </div>
+          <div class="full"><button class="btn gold" type="submit" style="width:100%">Request booking</button></div>
+        </form>
+        <div class="confirm" id="confirmBox" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Kind words</p>
+      <h2>What our clients say</h2>
+    </div>
+    <div class="testi-grid">
+      <article class="testi">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>“The Signature package is the best money I spend on myself. I walked in exhausted and walked out feeling like a new person.”</p>
+        <div class="who"><b>Sara K.</b> — Signature regular</div>
+      </article>
+      <article class="testi">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>“They did my bridal hair and makeup and the morning felt calm, not chaotic. The trial session made all the difference.”</p>
+        <div class="who"><b>Maria L.</b> — Bride, June wedding</div>
+      </article>
+      <article class="testi">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>“Finally a salon that listens. They asked how I actually style my hair at home — and the cut still looks good three weeks later.”</p>
+        <div class="who"><b>James D.</b> — Haircut &amp; styling</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Good to know</p>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q" type="button">Do I need to book, or can I walk in?<span class="pm">+</span></button>
+        <div class="faq-a">Walk-ins are welcome whenever a chair is free, but weekends fill up fast. Booking online guarantees your slot and your preferred stylist.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">What if I have sensitive skin or allergies?<span class="pm">+</span></button>
+        <div class="faq-a">Tell us in the booking notes. We do a patch test 48 hours before any color service, and we keep hypoallergenic and fragrance-free products in stock.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Can I cancel or reschedule?<span class="pm">+</span></button>
+        <div class="faq-a">Yes — free cancellation up to 12 hours before your appointment. Just call or reply to your confirmation message.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Do you do bridal trials?<span class="pm">+</span></button>
+        <div class="faq-a">Yes. Every bridal package includes a full trial session 2–4 weeks before the wedding, so the big day holds no surprises.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec cta-band">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#e9c886">Ready when you are</p>
+    <h2>Your chair is waiting.</h2>
+    <p>Book in under a minute — or call us and we will find a time that suits you.</p>
+    <a class="btn gold" href="#booking">Book an appointment</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="#top">LUXE<span> · Salon &amp; Spa</span></a>
+        <p>A calm, beautiful space for hair, spa and nails. Fictional demo website built as a portfolio sample.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#booking">Book</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li>Haircut &amp; Styling</li>
+          <li>Hair Color</li>
+          <li>Spa &amp; Massage</li>
+          <li>Manicure &amp; Pedicure</li>
+          <li>Bridal Package</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>12 Rosewood Lane, Suite 4</li>
+          <li>+1 (555) 014-8890</li>
+          <li>hello@luxesalonspa.demo</li>
+          <li>Mon–Fri 9:00–20:00 · Sat 9:00–18:00<br>Sun 10:00–16:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 Luxe Salon &amp; Spa — demo website. Photos: Pexels.</span>
+      <span>Demo site · Not a real business</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Mobile menu
+  var burger=document.getElementById('burger'), nav=document.getElementById('nav');
+  function closeMenu(){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');}
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+
+  // FAQ accordion (one open at a time)
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    item.querySelector('.faq-q').addEventListener('click',function(){
+      var wasOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});
+      if(!wasOpen)item.classList.add('open');
+    });
+  });
+
+  // Booking form: min date = today; on submit show confirmation
+  var dateEl=document.getElementById('fDate');
+  var today=new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+  dateEl.min=today.toISOString().split('T')[0];
+  var form=document.getElementById('bookForm'), box=document.getElementById('confirmBox');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('fName').value.trim();
+    var phone=document.getElementById('fPhone').value.trim();
+    var service=document.getElementById('fService').value;
+    var date=document.getElementById('fDate').value;
+    var time=document.getElementById('fTime').value;
+    if(!name||!phone||!service||!date||!time){
+      box.textContent='Please fill in your name, phone, service, date and time so we can confirm your booking.';
+      box.style.background='#fef2f2';box.style.borderColor='#fecaca';box.style.color='#991b1b';
+      box.classList.add('show');return;
+    }
+    var d=new Date(date+'T00:00:00');
+    var nice=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+    box.innerHTML='<b>Thank you, '+name.replace(/</g,'&lt;')+'!</b> Your request for <b>'+service.replace(/</g,'&lt;')+'</b> on <b>'+nice+'</b> at <b>'+time+'</b> is received. We will confirm shortly on '+phone.replace(/</g,'&lt;')+'.';
+    box.style.background='#f0fdf4';box.style.borderColor='#bbf7d0';box.style.color='#166534';
+    box.classList.add('show');
+    box.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
