@@ -24,7 +24,7 @@ export default function ContactSection() {
           Get in Touch
         </h2>
         <p className="mx-auto max-w-lg text-muted-foreground text-balance">
-          Want to chat? Just shoot me a dm{" "}
+          Want to chat? Send me a DM{" "}
           <Link
             href={DATA.contact.social.Instagram.url}
             target="_blank"
@@ -33,8 +33,15 @@ export default function ContactSection() {
           >
             on Instagram
           </Link>{" "}
-          and I&apos;ll respond whenever I can. I will ignore all
-          soliciting.
+          or email me at{" "}
+          <Link
+            href={`mailto:${DATA.contact.email}`}
+            className="text-blue-500 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+          >
+            {DATA.contact.email}
+          </Link>{" "}
+          — I&apos;ll reply when I can. I don&apos;t respond to sales or
+          solicitation messages.
         </p>
       </div>
     </div>

@@ -21,17 +21,25 @@ import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
+    default: `${DATA.name} — Websites, Motion Graphics & AI Automation`,
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
   openGraph: {
-    title: `${DATA.name}`,
+    title: `${DATA.name} — Websites, Motion Graphics & AI Automation`,
     description: DATA.description,
     url: DATA.url,
     siteName: `${DATA.name}`,
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/avatar.jpg",
+        width: 256,
+        height: 256,
+        alt: DATA.name,
+      },
+    ],
   },
   robots: {
     index: true,
@@ -45,8 +53,10 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: `${DATA.name}`,
+    title: `${DATA.name} — Websites, Motion Graphics & AI Automation`,
+    description: DATA.description,
     card: "summary_large_image",
+    images: ["/avatar.jpg"],
   },
   verification: {
     google: "",

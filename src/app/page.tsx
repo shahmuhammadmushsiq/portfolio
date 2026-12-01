@@ -67,16 +67,37 @@ export default function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 9}>
             <h2 className="text-xl font-bold">Skills</h2>
           </BlurFade>
-          <div className="flex flex-wrap gap-2">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                  {skill.icon && <skill.icon className="size-4 rounded overflow-hidden object-contain" />}
-                  <span className="text-foreground text-sm font-medium">{skill.name}</span>
-                </div>
-              </BlurFade>
-            ))}
-          </div>
+          {(
+            [
+              ["What I do", "services"],
+              ["Technologies", "technologies"],
+            ] as const
+          ).map(([label, group]) => (
+            <div key={group} className="flex min-h-0 flex-col gap-y-3">
+              <p className="text-sm font-medium text-muted-foreground">
+                {label}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {DATA.skills
+                  .filter((skill) => skill.group === group)
+                  .map((skill, id) => (
+                    <BlurFade
+                      key={skill.name}
+                      delay={BLUR_FADE_DELAY * 10 + id * 0.05}
+                    >
+                      <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
+                        {skill.icon && (
+                          <skill.icon className="size-4 rounded overflow-hidden object-contain" />
+                        )}
+                        <span className="text-foreground text-sm font-medium">
+                          {skill.name}
+                        </span>
+                      </div>
+                    </BlurFade>
+                  ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
       <section id="projects">
@@ -89,6 +110,9 @@ export default function Page() {
           <ContactSection />
         </BlurFade>
       </section>
+      <footer className="text-center text-sm text-muted-foreground">
+        © 2026 Muhammad Mushfiq · Bangladesh
+      </footer>
     </main>
   );
 }
