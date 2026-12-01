@@ -61,7 +61,7 @@ export const DATA = {
       badges: [],
       location: "Bangladesh",
       title: "Founder",
-      logoUrl: "/hbl-logo.png",
+      logoUrl: "https://healthbeautyline.xyz/icon-512.png",
       start: "2026",
       end: "Present",
       description:
