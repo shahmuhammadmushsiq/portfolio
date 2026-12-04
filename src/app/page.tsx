@@ -38,6 +38,25 @@ export default function Page() {
           </div>
         </div>
       </section>
+      <section id="why-me">
+        <div className="flex min-h-0 flex-col gap-y-4">
+          <BlurFade delay={BLUR_FADE_DELAY * 2}>
+            <h2 className="text-xl font-bold">Why Work With Me</h2>
+          </BlurFade>
+          <div className="grid gap-3">
+            {DATA.whyMe.map((paragraph, id) => (
+              <BlurFade
+                key={paragraph.slice(0, 24)}
+                delay={BLUR_FADE_DELAY * 3 + id * 0.05}
+              >
+                <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl p-4">
+                  <p className="text-sm text-muted-foreground">{paragraph}</p>
+                </div>
+              </BlurFade>
+            ))}
+          </div>
+        </div>
+      </section>
       <section id="about">
         <div className="flex min-h-0 flex-col gap-y-4">
           <BlurFade delay={BLUR_FADE_DELAY * 3}>
@@ -104,6 +123,59 @@ export default function Page() {
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
           <ProjectsSection />
         </BlurFade>
+      </section>
+      <section id="pricing">
+        <div className="flex min-h-0 flex-col gap-y-6">
+          <BlurFade delay={BLUR_FADE_DELAY * 12}>
+            <h2 className="text-xl font-bold">Pricing</h2>
+          </BlurFade>
+          <BlurFade delay={BLUR_FADE_DELAY * 13}>
+            <p className="text-muted-foreground">
+              Fixed prices for websites and landing pages. Everything else is
+              priced per project — get in touch.
+            </p>
+          </BlurFade>
+          {DATA.pricing.map((item) => (
+            <div key={item.service} className="flex min-h-0 flex-col gap-y-3">
+              <BlurFade delay={BLUR_FADE_DELAY * 14}>
+                <h3 className="font-semibold">{item.service}</h3>
+              </BlurFade>
+              <BlurFade delay={BLUR_FADE_DELAY * 14}>
+                <p className="text-sm text-muted-foreground">
+                  {item.description}
+                </p>
+              </BlurFade>
+              {item.tiers.length > 0 ? (
+                <div className="grid gap-3 sm:grid-cols-3">
+                  {item.tiers.map((tier) => (
+                    <BlurFade
+                      key={tier.name}
+                      delay={BLUR_FADE_DELAY * 15}
+                    >
+                      <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl p-4 flex flex-col gap-2 h-full">
+                        <span className="text-sm font-medium">
+                          {tier.name}
+                        </span>
+                        <span className="text-2xl font-bold">
+                          {tier.price}
+                        </span>
+                        <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1">
+                          {tier.features.map((feature) => (
+                            <li key={feature}>{feature}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </BlurFade>
+                  ))}
+                </div>
+              ) : (
+                <BlurFade delay={BLUR_FADE_DELAY * 15}>
+                  <p className="text-sm font-medium">{item.note}</p>
+                </BlurFade>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
       <section id="contact">
         <BlurFade delay={BLUR_FADE_DELAY * 16}>

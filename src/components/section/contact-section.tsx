@@ -24,14 +24,14 @@ export default function ContactSection() {
           Get in Touch
         </h2>
         <p className="mx-auto max-w-lg text-muted-foreground text-balance">
-          Want to chat? Send me a DM{" "}
+          Want to chat? Message me{" "}
           <Link
-            href={DATA.contact.social.Instagram.url}
+            href={DATA.contact.social.Telegram.url}
             target="_blank"
             rel="noopener noreferrer"
             className="text-blue-500 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
           >
-            on Instagram
+            on Telegram
           </Link>{" "}
           or email me at{" "}
           <Link
