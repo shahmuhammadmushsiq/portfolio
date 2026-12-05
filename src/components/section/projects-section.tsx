@@ -25,10 +25,11 @@ export default function ProjectsSection() {
                     <div className="flex flex-col gap-y-3 items-center justify-center">
                         <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Selected projects</h2>
                         <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
-                            Six complete demo websites for fictional businesses.
-                            Each one is a working site I designed and built as a
-                            single file — the kind of website I can build for a
-                            real brand.
+                            One live dynamic website I run myself, plus six
+                            complete landing-page demos for fictional
+                            businesses. Each demo is a working site I designed
+                            and built as a single file — the kind of website I
+                            can build for a real brand.
                         </p>
                     </div>
                 </div>
