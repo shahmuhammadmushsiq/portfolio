@@ -10,6 +10,12 @@ Built with Next.js, shadcn/ui and Magic UI, deployed on Vercel. Based on the [di
 - **Demo websites** (`public/demos/`) — six complete sample sites built as portfolio pieces: Vowline (wedding planning), GlowSkin Clinic, Luxe Salon & Spa, IronPeak Gym, Saffron Table restaurant and Seaside Pearl Resort
 - **Blog** — the nav links to the [Health Beauty Line blog](https://healthbeautyline.xyz/blog)
 
+## Featured writing on Health Beauty Line
+
+- [Copper Peptides for Skin: What the Evidence Actually Says](https://healthbeautyline.xyz/blog/copper-peptides-skin-evidence)
+- [Azelaic Acid for Acne, Rosacea and Dark Marks](https://healthbeautyline.xyz/blog/azelaic-acid-acne-rosacea-dark-marks)
+- [PDRN Serum Guide](https://healthbeautyline.xyz/blog/pdrn-serum-guide)
+
 ## Run locally
 
 ```bash
