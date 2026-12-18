@@ -211,6 +211,10 @@
       .exp-ico-line{ border:1.5px solid var(--line); background:var(--surface); color:var(--brand-strong); }
       .exp-main{ flex:1 1 auto; min-width:0; }
       .exp-title{ font-weight:800; font-size:1.02rem; line-height:1.3; }
+      .exp-title a{ color:inherit; text-decoration:none; border-bottom:1px solid var(--brand); }
+      .exp-title a:hover{ color:var(--brand-strong); }
+      .exp-link{ display:inline-flex; align-items:center; gap:4px; color:var(--brand-strong); font-weight:700; font-size:.84rem; text-decoration:none; margin-top:3px; }
+      .exp-link:hover{ text-decoration:underline; }
       .exp-role{ color:var(--muted); font-size:.92rem; line-height:1.4; }
       .exp-date{ flex:0 0 auto; color:var(--ink-2); font-size:.88rem; font-weight:600; white-space:nowrap; }
 
@@ -536,7 +540,7 @@
           <p class="body-text">Muhammad Mushfiq is the founder and editor of <a href="https://healthbeautyline.xyz" target="_blank" rel="noopener">Health Beauty Line</a>, an English, evidence-based skincare and wellness publication built on one idea: science-backed, minus the hype. He designed and built the site himself, including its calculators and tools, and leads its articles, books and daily video content.</p>
           <div class="more-box">
             <div class="more-content" id="about-more">
-              <p class="body-text">Alongside Health Beauty Line, he works with the NPC Automators team on Nook, a marketplace product, and Sidra, AI automation for Messenger and Instagram comments and orders. His day to day work sits where three skills meet: web development, motion graphics and AI automation.</p>
+              <p class="body-text">Alongside Health Beauty Line, he works with the <a href="https://npcautomators.com" target="_blank" rel="noopener">NPC Automators</a> team on Nook, a marketplace product, and Sidra, AI automation for Messenger and Instagram comments and orders. His day to day work sits where three skills meet: web development, motion graphics and AI automation.</p>
               <p class="body-text">He also built Voice Hisab Khata, a Bangla voice-note ledger app for small shopkeepers. A computer science student from Bangladesh, he takes on a small number of client projects at a time and handles each one personally, from first message to launch.</p>
             </div>
             <button class="pill-btn" type="button" data-more="about-more" aria-expanded="false">
@@ -579,8 +583,9 @@
             <div class="exp-item">
               <span class="exp-ico exp-ico-line" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg></span>
               <div class="exp-main">
-                <div class="exp-title">NPC Automators</div>
+                <div class="exp-title"><a href="https://npcautomators.com" target="_blank" rel="noopener">NPC Automators</a></div>
                 <div class="exp-role">Affiliate &amp; Seller Management, Nook and Sidra</div>
+                <a class="exp-link" href="https://npcautomators.com" target="_blank" rel="noopener">npcautomators.com <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
               </div>
               <span class="exp-date">Present</span>
             </div>
@@ -779,6 +784,12 @@
             <div class="dots-band" aria-hidden="true"></div>
             <h2>Get in Touch</h2>
             <p>Want to chat? Email me at <a class="mail-link" href="mailto:healthbeautylinexyz@gmail.com">healthbeautylinexyz@gmail.com</a> &mdash; I&rsquo;ll reply when I can.</p>
+            <div class="contact-links">
+              <a class="clink" href="https://healthbeautyline.xyz" target="_blank" rel="noopener">Health Beauty Line <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+              <a class="clink" href="https://npcautomators.com" target="_blank" rel="noopener">NPC Automators <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+              <a class="clink" href="https://github.com/shahmuhammadmushsiq" target="_blank" rel="noopener">GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+              <a class="clink" href="https://www.linkedin.com/in/shah-muhammad-mushfiq/" target="_blank" rel="noopener">LinkedIn <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+            </div>
           </div>
         </div>
       </section>
@@ -990,7 +1001,7 @@
           "prompts": ["What is Health Beauty Line?", "Tell me about his skincare website", "What is healthbeautyline.xyz?", "What does he publish on Health Beauty Line?"]
          },
          {
-          "answer": "With the NPC Automators team, Mushfiq works on Nook, a marketplace product, and Sidra, AI automation for Messenger and Instagram comments and orders. His focus there is affiliate and seller management.",
+          "answer": "With the NPC Automators team (npcautomators.com), Mushfiq works on Nook, a marketplace product, and Sidra, AI automation for Messenger and Instagram comments and orders. His focus there is affiliate and seller management. You can visit the team at https://npcautomators.com.",
           "id": "nook-sidra",
           "keywords": ["nook", "sidra", "npc automators", "npc", "marketplace"],
           "prompts": ["What is Nook?", "What does he do at NPC Automators?", "What is Sidra?", "Tell me about the marketplace he works on"]
