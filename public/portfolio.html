@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Muhammad Mushfiq - web developer, motion graphics and AI automation builder. Founder and editor of Health Beauty Line. Websites, landing pages, video and automation that help businesses grow." />
+    <link rel="icon" href="data:," />
+    <title>Muhammad Mushfiq - Web Developer, Motion Graphics &amp; AI Automation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#ffffff;
+        --bg-soft:#f4f8f6;
+        --surface:#ffffff;
+        --surface-soft:#eef5f1;
+        --ink:#101613;
+        --ink-2:#3d4741;
+        --muted:#68736c;
+        --line:#dce8e1;
+        --line-soft:#e7efea;
+        --brand:#12715a;
+        --brand-strong:#0c5a46;
+        --brand-soft:#e3f1ea;
+        --brand-ghost:#f2f8f5;
+        --nav-bg:#131c18;
+        --nav-ink:#e9f1ec;
+        --shadow:0 10px 30px rgba(16,42,32,.08);
+        --shadow-lg:0 24px 60px rgba(16,42,32,.14);
+        --dots:rgba(18,113,90,.34);
+        --radius:20px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d120f;
+          --bg-soft:#101713;
+          --surface:#131a16;
+          --surface-soft:#182019;
+          --ink:#eef4f0;
+          --ink-2:#c3cec7;
+          --muted:#93a198;
+          --line:#26332b;
+          --line-soft:#202b24;
+          --brand:#3ec79e;
+          --brand-strong:#5fd8b2;
+          --brand-soft:#173128;
+          --brand-ghost:#121c16;
+          --nav-bg:#e8f2ec;
+          --nav-ink:#14211b;
+          --shadow:0 10px 30px rgba(0,0,0,.35);
+          --shadow-lg:0 24px 60px rgba(0,0,0,.5);
+          --dots:rgba(62,199,158,.28);
+        }
+      }
+      html[data-theme="light"]{
+        --bg:#ffffff; --bg-soft:#f4f8f6; --surface:#ffffff; --surface-soft:#eef5f1;
+        --ink:#101613; --ink-2:#3d4741; --muted:#68736c; --line:#dce8e1; --line-soft:#e7efea;
+        --brand:#12715a; --brand-strong:#0c5a46; --brand-soft:#e3f1ea; --brand-ghost:#f2f8f5;
+        --nav-bg:#131c18; --nav-ink:#e9f1ec; --dots:rgba(18,113,90,.34);
+      }
+      html[data-theme="dark"]{
+        --bg:#0d120f; --bg-soft:#101713; --surface:#131a16; --surface-soft:#182019;
+        --ink:#eef4f0; --ink-2:#c3cec7; --muted:#93a198; --line:#26332b; --line-soft:#202b24;
+        --brand:#3ec79e; --brand-strong:#5fd8b2; --brand-soft:#173128; --brand-ghost:#121c16;
+        --nav-bg:#e8f2ec; --nav-ink:#14211b; --dots:rgba(62,199,158,.28);
+      }
+
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size:16px;
+        line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+        padding-bottom:calc(120px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        overflow-x:hidden;
+      }
+      ::selection{ background:var(--brand); color:#fff; }
+      a{ color:inherit; }
+      img, svg{ display:block; }
+      button{ font-family:inherit; cursor:pointer; }
+      button, [role="button"], summary, input:not([type="checkbox"],[type="radio"]){ min-height:2.25rem; }
+
+      .wrap{ max-width:660px; margin:0 auto; padding:0 22px; }
+      .wrap-wide{ max-width:1020px; margin:0 auto; padding:0 22px; }
+      section{ scroll-margin-top:28px; }
+
+      /* ---------- dotted pixel pattern ---------- */
+      .dots-band{
+        position:absolute; inset:0 0 auto 0; height:300px; pointer-events:none;
+        background-image:radial-gradient(circle, var(--dots) 1.6px, transparent 1.7px);
+        background-size:15px 15px;
+        -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,0) 88%);
+                mask-image:linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,0) 88%);
+        opacity:.55;
+      }
+
+      /* ---------- hero ---------- */
+      .hero{ position:relative; padding:64px 0 8px; }
+      .hero-grid{ position:relative; display:flex; gap:20px; align-items:flex-start; }
+      .hero-text{ flex:1 1 auto; min-width:0; }
+      h1{
+        margin:0; font-size:clamp(2.35rem, 7.2vw, 3.35rem); line-height:1.04;
+        font-weight:800; letter-spacing:-0.03em; text-wrap:balance;
+      }
+      .hero-sub{
+        margin:16px 0 0; font-size:clamp(1.08rem, 3.4vw, 1.32rem); line-height:1.45;
+        color:var(--ink-2); font-weight:500; max-width:30ch;
+      }
+      .hero-sub .grow{ color:var(--brand); font-weight:700; }
+      .avatar-box{ flex:0 0 auto; position:relative; margin-top:6px; }
+      .avatar{
+        width:118px; height:118px; border-radius:50%;
+        background:radial-gradient(120% 120% at 25% 20%, #2ea37e 0%, var(--brand-strong) 62%, #083f30 100%);
+        color:#eafff5; display:flex; align-items:center; justify-content:center;
+        font-size:2rem; font-weight:800; letter-spacing:.02em;
+        border:4px solid var(--bg); box-shadow:var(--shadow-lg);
+      }
+      html[data-theme="dark"] .avatar, .avatar{ }
+      @media (prefers-color-scheme: dark){ .avatar{ border-color:#0d120f; } }
+      html[data-theme="light"] .avatar{ border-color:#ffffff; }
+      html[data-theme="dark"] .avatar{ border-color:#0d120f; }
+      .avail{
+        position:absolute; left:50%; transform:translateX(-50%); bottom:-14px;
+        display:inline-flex; align-items:center; gap:8px; white-space:nowrap;
+        background:var(--nav-bg); color:var(--nav-ink);
+        font-size:.78rem; font-weight:700; padding:7px 8px 7px 14px; border-radius:999px;
+        box-shadow:var(--shadow);
+      }
+      .avail .dot{
+        width:22px; height:22px; border-radius:50%; background:var(--brand);
+        display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+      }
+      .avail .dot::after{ content:""; width:9px; height:9px; border-radius:50%; background:#eafff5; animation:pulse 2s infinite; }
+      @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(234,255,245,.55);} 70%{ box-shadow:0 0 0 6px rgba(234,255,245,0);} 100%{ box-shadow:0 0 0 0 rgba(234,255,245,0);} }
+      @media (prefers-reduced-motion: reduce){ .avail .dot::after{ animation:none; } html{ scroll-behavior:auto; } }
+
+      .hero-actions{ position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:44px; }
+      .btn{
+        display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+        font-weight:700; font-size:.95rem; border-radius:999px; padding:13px 22px;
+        border:1px solid transparent; transition:transform .18s ease, background .18s ease, border-color .18s ease;
+        min-height:48px;
+      }
+      .btn:active{ transform:scale(.98); }
+      .btn-primary{ background:var(--brand); color:#fff; box-shadow:0 12px 26px rgba(18,113,90,.28); }
+      .btn-primary:hover{ background:var(--brand-strong); }
+      @media (prefers-color-scheme: dark){ .btn-primary{ color:#08130e; } .btn-primary:hover{ color:#08130e; } }
+      html[data-theme="dark"] .btn-primary{ color:#08130e; }
+      html[data-theme="light"] .btn-primary{ color:#fff; }
+      .btn-outline{ background:var(--surface); color:var(--ink); border-color:var(--line); }
+      .btn-outline:hover{ border-color:var(--brand); color:var(--brand-strong); }
+      .copy-btn{
+        background:none; border:none; color:var(--muted); font-weight:600; font-size:.92rem;
+        display:inline-flex; align-items:center; gap:7px; padding:10px 8px; border-radius:10px;
+      }
+      .copy-btn:hover{ color:var(--brand-strong); }
+      .copy-btn .copied{ color:var(--brand); font-weight:700; }
+
+      .hero-meta{
+        position:relative; display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;
+        border-top:1px solid var(--line-soft); margin-top:38px; padding-top:26px;
+      }
+      .hero-meta .num{ font-size:1.7rem; font-weight:800; letter-spacing:-0.02em; line-height:1.1; }
+      .hero-meta .num em{ font-style:normal; color:var(--brand); }
+      .hero-meta .lbl{ font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:5px; }
+
+      /* ---------- generic sections ---------- */
+      .section{ padding:52px 0 0; }
+      h2.sec-title{ margin:0 0 18px; font-size:1.42rem; font-weight:800; letter-spacing:-0.02em; }
+      .body-text{ color:var(--ink-2); font-size:1.02rem; line-height:1.75; margin:0; }
+      .body-text + .body-text{ margin-top:14px; }
+      .body-text strong{ color:var(--ink); }
+      .body-text a{ color:var(--brand-strong); font-weight:700; text-decoration:none; border-bottom:1px solid var(--brand); }
+      .more-box{ margin-top:16px; }
+      .more-content{ display:none; }
+      .more-content.open{ display:block; }
+      .pill-btn{
+        display:inline-flex; align-items:center; gap:7px; background:var(--surface);
+        border:1px solid var(--line); color:var(--brand-strong); font-weight:700; font-size:.9rem;
+        border-radius:999px; padding:9px 18px; min-height:42px;
+      }
+      .pill-btn:hover{ border-color:var(--brand); }
+      .pill-btn svg{ transition:transform .2s ease; }
+      .pill-btn[aria-expanded="true"] svg{ transform:rotate(180deg); }
+
+      /* why work with me */
+      .why-list{ display:flex; flex-direction:column; gap:12px; }
+      .why-item{
+        background:var(--surface); border:1px solid var(--line); border-radius:16px;
+        padding:17px 20px; color:var(--ink-2); font-size:.99rem; line-height:1.6;
+      }
+
+      /* work experience */
+      .exp-list{ display:flex; flex-direction:column; gap:26px; }
+      .exp-item{ display:flex; align-items:center; gap:14px; }
+      .exp-ico{
+        flex:0 0 auto; width:44px; height:44px; border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        font-size:.72rem; font-weight:800; letter-spacing:.02em;
+      }
+      .exp-ico-dark{ background:#101613; color:#eafff5; }
+      @media (prefers-color-scheme: dark){ .exp-ico-dark{ background:#e8f2ec; color:#14211b; } }
+      html[data-theme="dark"] .exp-ico-dark{ background:#e8f2ec; color:#14211b; }
+      html[data-theme="light"] .exp-ico-dark{ background:#101613; color:#eafff5; }
+      .exp-ico-line{ border:1.5px solid var(--line); background:var(--surface); color:var(--brand-strong); }
+      .exp-main{ flex:1 1 auto; min-width:0; }
+      .exp-title{ font-weight:800; font-size:1.02rem; line-height:1.3; }
+      .exp-role{ color:var(--muted); font-size:.92rem; line-height:1.4; }
+      .exp-date{ flex:0 0 auto; color:var(--ink-2); font-size:.88rem; font-weight:600; white-space:nowrap; }
+
+      /* skills accordions */
+      .kicker{ font-size:.74rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin:26px 0 12px; }
+      .kicker:first-of-type{ margin-top:4px; }
+      .acc-list{ display:flex; flex-direction:column; gap:12px; }
+      .acc{
+        background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+      }
+      .acc-head{
+        width:100%; background:none; border:none; display:flex; align-items:center; gap:14px;
+        padding:16px 18px; text-align:left; color:var(--ink); font-size:1rem; font-weight:700;
+        min-height:60px;
+      }
+      .acc-ico{
+        flex:0 0 auto; width:38px; height:38px; border-radius:11px; background:var(--brand-soft);
+        color:var(--brand-strong); display:flex; align-items:center; justify-content:center;
+      }
+      .acc-head .chev{
+        margin-left:auto; flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+        border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--muted);
+        transition:transform .25s ease;
+      }
+      .acc-head[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+      .acc-body{ display:none; padding:0 18px 18px 70px; color:var(--ink-2); font-size:.96rem; line-height:1.65; }
+      .acc-body.open{ display:block; }
+      @media (max-width:520px){ .acc-body{ padding-left:18px; } }
+
+      /* technologies */
+      .tech-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+      .tech-card-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px; }
+      .tech-card-head .t{ font-weight:800; font-size:1rem; }
+      .tech-count{ background:var(--brand-soft); color:var(--brand-strong); font-size:.76rem; font-weight:800; border-radius:999px; padding:4px 11px; white-space:nowrap; }
+      .tech-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+      .tech{
+        display:flex; align-items:center; gap:10px; border:1px solid var(--line-soft);
+        border-radius:13px; padding:11px 13px; font-weight:600; font-size:.9rem; background:var(--surface);
+        min-width:0;
+      }
+      .tech span{ white-space:normal; overflow:visible; line-height:1.3; }
+      .tech .tic{
+        flex:0 0 auto; width:30px; height:30px; border-radius:9px; background:var(--brand-ghost);
+        color:var(--brand-strong); display:flex; align-items:center; justify-content:center;
+        font-size:.68rem; font-weight:800; letter-spacing:.01em;
+      }
+      @media (max-width:560px){ .tech-grid{ grid-template-columns:repeat(2, 1fr); } }
+
+      /* ---------- centered section headers ---------- */
+      .center-head{ text-align:center; padding:64px 0 8px; position:relative; }
+      .center-head .tag{
+        display:inline-block; background:var(--brand); color:#fff; font-weight:700; font-size:.9rem;
+        border-radius:999px; padding:8px 20px; position:relative; z-index:1;
+      }
+      @media (prefers-color-scheme: dark){ .center-head .tag{ color:#08130e; } }
+      html[data-theme="dark"] .center-head .tag{ color:#08130e; }
+      html[data-theme="light"] .center-head .tag{ color:#fff; }
+      .center-head .rule{ height:1px; background:var(--line); margin-top:-19px; }
+      .center-head h2{ margin:26px 0 10px; font-size:clamp(2rem, 6vw, 2.7rem); font-weight:800; letter-spacing:-0.03em; line-height:1.08; }
+      .center-head p{ margin:0 auto; color:var(--muted); font-size:1.05rem; max-width:46ch; }
+
+      /* ---------- projects ---------- */
+      .projects{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:30px; }
+      .proj{
+        background:var(--brand-ghost); border:1px solid var(--line-soft); border-radius:22px;
+        overflow:hidden; display:flex; flex-direction:column; text-decoration:none;
+      }
+      .proj.wide{ grid-column:1 / -1; }
+      .proj-cover{ position:relative; height:190px; overflow:hidden; flex:0 0 auto; }
+      .proj.wide .proj-cover{ height:230px; }
+      .cover-badge{
+        position:absolute; top:14px; right:14px; z-index:2; background:rgba(10,16,13,.82); color:#eef7f1;
+        font-size:.74rem; font-weight:700; border-radius:999px; padding:6px 13px;
+        display:inline-flex; align-items:center; gap:6px; backdrop-filter:blur(4px);
+      }
+      .proj-body{ padding:20px 22px 22px; display:flex; flex-direction:column; gap:7px; flex:1; }
+      .proj-title-row{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+      .proj-title{ font-size:1.14rem; font-weight:800; letter-spacing:-0.01em; line-height:1.3; }
+      .proj-arrow{ flex:0 0 auto; color:var(--muted); margin-top:3px; transition:transform .2s ease, color .2s ease; }
+      a.proj:hover .proj-arrow{ transform:translate(2px,-2px); color:var(--brand-strong); }
+      .proj-meta{ color:var(--muted); font-size:.86rem; font-weight:600; }
+      .proj-desc{ color:var(--ink-2); font-size:.94rem; line-height:1.65; margin:2px 0 0; }
+      .proj-tags{ display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:14px; }
+      .ptag{ border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:5px 12px; font-size:.78rem; font-weight:600; color:var(--ink-2); }
+
+      /* project cover art */
+      .cover-hbl{
+        background:linear-gradient(135deg, #f3efe4 0%, #e7e2cf 55%, #d9dfc9 100%);
+        color:#22301f; padding:26px 28px; display:flex; flex-direction:column; justify-content:center; gap:8px; height:100%;
+      }
+      .cover-hbl .small{ font-size:.62rem; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:#7a6c3f; }
+      .cover-hbl .big{ font-family:"Fraunces", serif; font-size:clamp(1.5rem, 4.6vw, 2rem); line-height:1.12; font-weight:600; max-width:22ch; }
+      .cover-hbl .big i{ color:#8a6d2f; }
+      .cover-hbl .sub{ font-size:.8rem; color:#4c5546; max-width:44ch; line-height:1.5; }
+        content:""; position:absolute; width:190px; height:190px; border-radius:50%;
+        background:rgba(244,44,64,.85); right:-46px; top:-58px; opacity:.9;
+      }
+      .cover-bangla .small{ font-size:.62rem; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:#9fe3c0; position:relative; z-index:1; }
+      .cover-bangla .big{ font-size:clamp(1.7rem, 5vw, 2.2rem); font-weight:800; line-height:1.2; position:relative; z-index:1; }
+      .cover-bangla .sub{ font-size:.82rem; color:#c9efdb; position:relative; z-index:1; max-width:34ch; }
+      .cover-voice{
+        background:linear-gradient(135deg, #fdf3df 0%, #fbe7bd 55%, #f3d491 100%);
+        color:#3d2c07; padding:26px 28px; display:flex; flex-direction:column; justify-content:center; gap:8px; height:100%;
+      }
+      .cover-voice .microw{ display:flex; align-items:center; gap:12px; }
+      .cover-voice .mic{
+        width:46px; height:46px; border-radius:14px; background:#12715a; color:#eafff5;
+        display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+      }
+      .cover-voice .big{ font-size:clamp(1.35rem, 4.2vw, 1.8rem); font-weight:800; line-height:1.2; letter-spacing:-0.01em; }
+      .cover-voice .sub{ font-size:.82rem; color:#6b5518; max-width:46ch; line-height:1.55; }
+      @media (max-width:640px){
+        .projects{ grid-template-columns:1fr; }
+        .proj-cover, .proj.wide .proj-cover{ height:200px; }
+      }
+
+      /* ---------- ask AI ---------- */
+      .ask-card{
+        background:var(--surface); border:1px solid var(--line); border-radius:22px;
+        padding:22px; margin-top:30px;
+      }
+      .ask-log{ display:flex; flex-direction:column; gap:14px; }
+      .ask-row{ display:flex; gap:10px; align-items:flex-start; }
+      .ask-row.me{ flex-direction:row-reverse; }
+      .ask-avatar{
+        flex:0 0 auto; width:32px; height:32px; border-radius:50%;
+        background:radial-gradient(120% 120% at 25% 20%, #2ea37e 0%, var(--brand-strong) 62%, #083f30 100%);
+        color:#eafff5; display:flex; align-items:center; justify-content:center;
+        font-size:.62rem; font-weight:800;
+      }
+      .ask-bubble{
+        background:var(--brand-soft); color:var(--ink); border-radius:4px 16px 16px 16px;
+        padding:12px 16px; font-size:.95rem; line-height:1.6; max-width:88%;
+      }
+      .ask-row.me .ask-bubble{ background:var(--brand); color:#fff; border-radius:16px 4px 16px 16px; }
+      @media (prefers-color-scheme: dark){ .ask-row.me .ask-bubble{ color:#08130e; } }
+      html[data-theme="dark"] .ask-row.me .ask-bubble{ color:#08130e; }
+      html[data-theme="light"] .ask-row.me .ask-bubble{ color:#fff; }
+      .ask-bubble a{ color:var(--brand-strong); font-weight:700; }
+      .ask-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+      .ask-chip{
+        background:var(--surface); border:1px solid var(--line); color:var(--ink-2);
+        border-radius:999px; padding:8px 14px; font-size:.84rem; font-weight:600; min-height:38px;
+      }
+      .ask-chip:hover{ border-color:var(--brand); color:var(--brand-strong); }
+      .ask-form{ display:flex; gap:10px; margin-top:16px; }
+      .ask-form input{
+        flex:1 1 auto; min-width:0; border:1px solid var(--line); border-radius:14px;
+        padding:12px 16px; font-size:.95rem; font-family:inherit; background:var(--surface); color:var(--ink);
+        min-height:48px;
+      }
+      .ask-form input:focus{ outline:2px solid var(--brand); outline-offset:1px; }
+      .ask-send{
+        flex:0 0 auto; width:48px; height:48px; border:none; border-radius:14px;
+        background:var(--brand); color:#fff; display:flex; align-items:center; justify-content:center;
+      }
+      @media (prefers-color-scheme: dark){ .ask-send{ color:#08130e; } }
+      html[data-theme="dark"] .ask-send{ color:#08130e; }
+      html[data-theme="light"] .ask-send{ color:#fff; }
+      .ask-foot{
+        display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+        border-top:1px solid var(--line-soft); margin-top:18px; padding-top:16px;
+      }
+      .ask-note{ margin:0; color:var(--muted); font-size:.84rem; display:flex; align-items:center; gap:7px; max-width:30ch; line-height:1.45; }
+      .ask-note svg{ flex:0 0 auto; color:var(--brand); }
+      .ask-ext{ display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
+      .ask-ext a{
+        display:inline-flex; align-items:center; gap:7px; text-decoration:none;
+        border:1px solid var(--line); border-radius:999px; padding:7px 15px;
+        font-size:.85rem; font-weight:700; color:var(--ink); background:var(--surface); min-height:38px;
+      }
+      .ask-ext a:hover{ border-color:var(--brand); color:var(--brand-strong); }
+      @media (max-width:520px){ .ask-ext{ align-items:flex-start; } .ask-foot{ flex-direction:column; align-items:flex-start; } }
+
+      /* ---------- contact ---------- */
+      .contact-card{
+        position:relative; overflow:hidden; background:var(--brand-ghost);
+        border:1px solid var(--line-soft); border-radius:26px; text-align:center;
+        padding:58px 26px 46px; margin-top:30px;
+      }
+      .contact-card .dots-band{ height:190px; opacity:.5; }
+      .contact-card h2{ position:relative; margin:0 0 14px; font-size:clamp(2.1rem, 6.4vw, 2.9rem); font-weight:800; letter-spacing:-0.03em; }
+      .contact-card p{ position:relative; margin:0 auto; color:var(--ink-2); font-size:1.03rem; max-width:44ch; line-height:1.7; }
+      .contact-card .mail-link{
+        color:var(--brand-strong); font-weight:700; text-decoration:none;
+        border-bottom:2px solid var(--brand); word-break:break-all;
+      }
+      .contact-actions{ position:relative; display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:28px; }
+      .contact-links{ position:relative; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:22px; }
+      .clink{
+        display:inline-flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--line);
+        border-radius:999px; padding:10px 18px; font-weight:700; font-size:.9rem; text-decoration:none; min-height:44px;
+      }
+      .clink:hover{ border-color:var(--brand); color:var(--brand-strong); }
+
+      footer{ text-align:center; padding:52px 22px 10px; }
+      .signature{ font-family:"Caveat", cursive; font-size:2.6rem; font-weight:600; color:var(--ink); line-height:1; }
+      footer .copy{ color:var(--muted); font-size:.88rem; margin-top:12px; }
+      footer .copy a{ color:var(--brand-strong); font-weight:600; text-decoration:none; }
+
+      /* ---------- bottom nav ---------- */
+      .bottom-nav{
+        position:fixed; left:50%; transform:translateX(-50%);
+        bottom:calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index:60; background:var(--nav-bg); color:var(--nav-ink);
+        border-radius:999px; display:flex; align-items:center; gap:2px;
+        padding:7px; box-shadow:0 18px 44px rgba(8,20,14,.35);
+        max-width:calc(100vw - 20px);
+      }
+      .bottom-nav a, .bottom-nav button{
+        color:inherit; text-decoration:none; border:none; background:none;
+        display:inline-flex; align-items:center; gap:7px; font-size:.86rem; font-weight:600;
+        padding:10px 14px; border-radius:999px; white-space:nowrap; min-height:42px;
+      }
+      .bottom-nav a.active{ background:var(--brand); color:#fff; }
+      @media (prefers-color-scheme: dark){ .bottom-nav a.active{ color:#08130e; } }
+      html[data-theme="dark"] .bottom-nav a.active{ color:#08130e; }
+      html[data-theme="light"] .bottom-nav a.active{ color:#fff; }
+      .bottom-nav .sep{ width:1px; height:24px; background:currentColor; opacity:.18; margin:0 4px; flex:0 0 auto; }
+      .bottom-nav .icon-btn{ padding:10px 11px; }
+      .bottom-nav a:hover, .bottom-nav button:hover{ opacity:.85; }
+      @media (max-width:720px){
+        .avail{ left:auto; right:0; transform:none; }
+      }
+      @media (max-width:560px){
+        .bottom-nav a, .bottom-nav button{ padding:9px 9px; font-size:.78rem; gap:5px; }
+        .bottom-nav .icon-btn{ padding:9px 7px; }
+        .bottom-nav .nav-social-li{ display:none; }
+        .bottom-nav .sep{ margin:0 2px; }
+        .bottom-nav a[data-nav] svg{ display:none; }
+      }
+      @media (max-width:400px){
+        .bottom-nav .nav-label-mail{ display:none; }
+      }
+
+      .toast{
+        position:fixed; left:50%; transform:translate(-50%, 20px); bottom:96px; z-index:70;
+        background:var(--nav-bg); color:var(--nav-ink); font-size:.88rem; font-weight:700;
+        padding:11px 20px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+        box-shadow:var(--shadow-lg);
+      }
+      .toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+      @media (max-width:520px){
+        .hero{ padding-top:44px; }
+        h1{ font-size:2.05rem; }
+        .hero-text{ padding-right:2px; }
+        .avatar{ width:92px; height:92px; font-size:1.55rem; }
+        .avail{ font-size:.7rem; bottom:-12px; }
+        .hero-actions{ margin-top:38px; }
+        .hero-actions .btn{ flex:1 1 auto; justify-content:center; }
+        .hero-meta .num{ font-size:1.35rem; }
+        .hero-meta .lbl{ font-size:.64rem; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero" id="home">
+      <div class="dots-band" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <h1>Hi, I&rsquo;m Muhammad Mushfiq</h1>
+            <p class="hero-sub">Helping businesses <span class="grow">grow</span> with websites, motion graphics &amp; AI automation</p>
+          </div>
+          <div class="avatar-box">
+            <div class="avatar" aria-hidden="true">MM</div>
+            <div class="avail">Available for work <span class="dot" aria-hidden="true"></span></div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:healthbeautylinexyz@gmail.com?subject=New%20project%20for%20Muhammad%20Mushfiq">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            Email me about your project
+          </a>
+          <a class="btn btn-outline" href="#projects">
+            See my work
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </a>
+          <button class="copy-btn" type="button" data-copy="healthbeautylinexyz@gmail.com" aria-label="Copy email address">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="copy-label">Copy email</span>
+          </button>
+        </div>
+
+        <div class="hero-meta" aria-label="At a glance">
+          <div>
+            <div class="num">12<em>+</em></div>
+            <div class="lbl">Technologies</div>
+          </div>
+          <div>
+            <div class="num">2</div>
+            <div class="lbl">Selected projects</div>
+          </div>
+          <div>
+            <div class="num">36<em>+</em></div>
+            <div class="lbl">Articles published</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= ABOUT ================= -->
+      <section class="section" id="about">
+        <div class="wrap">
+          <h2 class="sec-title">About</h2>
+          <p class="body-text">Muhammad Mushfiq is the founder and editor of <a href="https://healthbeautyline.xyz" target="_blank" rel="noopener">Health Beauty Line</a>, an English, evidence-based skincare and wellness publication built on one idea: science-backed, minus the hype. He designed and built the site himself, including its calculators and tools, and leads its articles, books and daily video content.</p>
+          <div class="more-box">
+            <div class="more-content" id="about-more">
+              <p class="body-text">Alongside Health Beauty Line, he works with the NPC Automators team on Nook, a marketplace product, and Sidra, AI automation for Messenger and Instagram comments and orders. His day to day work sits where three skills meet: web development, motion graphics and AI automation.</p>
+              <p class="body-text">He also built Voice Hisab Khata, a Bangla voice-note ledger app for small shopkeepers. A computer science student from Bangladesh, he takes on a small number of client projects at a time and handles each one personally, from first message to launch.</p>
+            </div>
+            <button class="pill-btn" type="button" data-more="about-more" aria-expanded="false">
+              <span>See more</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+
+          <!-- WHY WORK WITH ME -->
+          <h2 class="sec-title" style="margin-top:52px;">Why Work With Me</h2>
+          <div class="why-list">
+            <div class="why-item">
+              One person, the full job. Design, build, content and launch, handled by me personally, so nothing gets lost between freelancers.
+            </div>
+            <div class="why-item">
+              Built for phones first. Most of your customers will meet you on a small screen, so every page is fast, clear and easy to tap.
+            </div>
+            <div class="why-item">
+              More than a website. I can add the motion graphics, short videos and AI automation that keep customers coming after the site goes live.
+            </div>
+            <div class="why-item">
+              Clear price before work starts. You approve the scope and the fixed price first. No hourly billing, no surprise costs.
+            </div>
+            <div class="why-item">
+              Content that earns trust. I publish evidence-based articles for a living, so your pages will read clearly and hold up to a careful reader.
+            </div>
+          </div>
+
+          <!-- WORK EXPERIENCE -->
+          <h2 class="sec-title" style="margin-top:52px;">Work Experience</h2>
+          <div class="exp-list">
+            <div class="exp-item">
+              <span class="exp-ico exp-ico-dark" aria-hidden="true">HB</span>
+              <div class="exp-main">
+                <div class="exp-title">Health Beauty Line</div>
+                <div class="exp-role">Founder &amp; Editor</div>
+              </div>
+              <span class="exp-date">Present</span>
+            </div>
+            <div class="exp-item">
+              <span class="exp-ico exp-ico-line" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg></span>
+              <div class="exp-main">
+                <div class="exp-title">NPC Automators</div>
+                <div class="exp-role">Affiliate &amp; Seller Management, Nook and Sidra</div>
+              </div>
+              <span class="exp-date">Present</span>
+            </div>
+            <div class="exp-item">
+              <span class="exp-ico exp-ico-line" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+              <div class="exp-main">
+                <div class="exp-title">Freelance</div>
+                <div class="exp-role">Web Developer, Motion Graphics &amp; AI Automation</div>
+              </div>
+              <span class="exp-date">Present</span>
+            </div>
+          </div>
+
+          <!-- SKILLS -->
+          <h2 class="sec-title" style="margin-top:52px;">Skills</h2>
+          <p class="kicker">What I do</p>
+          <div class="acc-list">
+            <div class="acc">
+              <button class="acc-head" type="button" aria-expanded="true">
+                <span class="acc-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+                Business Websites
+                <span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+              <div class="acc-body open">A fast, clear website that explains what you do and makes it easy for customers to contact you. Designed for your brand, built to work perfectly on phones, and simple for you to update.</div>
+            </div>
+            <div class="acc">
+              <button class="acc-head" type="button" aria-expanded="false">
+                <span class="acc-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span>
+                Landing Pages
+                <span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+              <div class="acc-body">One focused page for one offer: a product, a course, a service or a campaign. A strong headline, clear benefits and one obvious next step, so visitors turn into enquiries and orders.</div>
+            </div>
+            <div class="acc">
+              <button class="acc-head" type="button" aria-expanded="false">
+                <span class="acc-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+                Motion Graphics &amp; Video
+                <span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+              <div class="acc-body">Short-form videos and motion graphics with clean animation, sound design and a clear voiceover. The same standard I produce daily for Health Beauty Line and for client brands.</div>
+            </div>
+            <div class="acc">
+              <button class="acc-head" type="button" aria-expanded="false">
+                <span class="acc-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg></span>
+                AI Automation
+                <span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+              <div class="acc-body">Practical automation for the repetitive parts of a business: replying to messages and comments, taking orders, and connecting the tools you already use. Work I do with the NPC Automators team on Nook and Sidra.</div>
+            </div>
+            <div class="acc">
+              <button class="acc-head" type="button" aria-expanded="false">
+                <span class="acc-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+                Content &amp; SEO Publishing
+                <span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+              <div class="acc-body">Researched, evidence-based articles and pages that search engines can find and readers can trust, written and published the same way I run Health Beauty Line.</div>
+            </div>
+          </div>
+
+          <p class="kicker">Technologies</p>
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <span class="t">Core stack</span>
+              <span class="tech-count">12 tools I work in daily</span>
+            </div>
+            <div class="tech-grid">
+              <div class="tech"><span class="tic">HTML</span><span>HTML5</span></div>
+              <div class="tech"><span class="tic">CSS</span><span>CSS3</span></div>
+              <div class="tech"><span class="tic">JS</span><span>JavaScript</span></div>
+              <div class="tech"><span class="tic">Re</span><span>React</span></div>
+              <div class="tech"><span class="tic">Nx</span><span>Next.js</span></div>
+              <div class="tech"><span class="tic">Py</span><span>Python</span></div>
+              <div class="tech"><span class="tic">Rm</span><span>Remotion</span></div>
+              <div class="tech"><span class="tic">FF</span><span>FFmpeg</span></div>
+              <div class="tech"><span class="tic">Git</span><span>Git &amp; GitHub</span></div>
+              <div class="tech"><span class="tic">WP</span><span>WordPress</span></div>
+              <div class="tech"><span class="tic">Fig</span><span>Figma</span></div>
+              <div class="tech"><span class="tic">Go</span><span>Godot</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROJECTS ================= -->
+      <section id="projects">
+        <div class="wrap">
+          <div class="center-head">
+            <span class="tag">My Projects</span>
+            <div class="rule" aria-hidden="true"></div>
+            <h2>Selected projects</h2>
+            <p>Real products I have built and run myself, live and in use today.</p>
+          </div>
+
+          <div class="projects">
+            <a class="proj wide" href="https://healthbeautyline.xyz" target="_blank" rel="noopener">
+              <div class="proj-cover">
+                <span class="cover-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Website</span>
+                <div class="cover-hbl">
+                  <div class="small">Editor&rsquo;s choice &middot; Evidence-based living</div>
+                  <div class="big">Science-backed skincare, <i>minus the hype.</i></div>
+                  <div class="sub">Research articles, calculators and calm, clean living guides from Health Beauty Line.</div>
+                </div>
+              </div>
+              <div class="proj-body">
+                <div class="proj-title-row">
+                  <span class="proj-title">Health Beauty Line</span>
+                  <span class="proj-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+                </div>
+                <div class="proj-meta">Live &middot; Founder &amp; Editor</div>
+                <p class="proj-desc">My own publication: journal articles on skincare, sleep, gut health and clean living, plus interactive calculators, a Book Shelf and a curated Shop. I designed, built and run the whole site.</p>
+                <div class="proj-tags"><span class="ptag">Health</span><span class="ptag">Beauty</span><span class="ptag">Wellness</span><span class="ptag">Publishing</span></div>
+              </div>
+            </a>
+
+            <div class="proj wide">
+              <div class="proj-cover">
+                <span class="cover-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Web App + Android</span>
+                <div class="cover-voice">
+                  <div class="microw">
+                    <span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></span>
+                    <span class="big">Just speak. The khata writes itself.</span>
+                  </div>
+                  <div class="sub">A bilingual ledger for small shopkeepers: say the baki entry out loud in Bangla and it is recorded, no typing needed.</div>
+                </div>
+              </div>
+              <div class="proj-body">
+                <div class="proj-title-row">
+                  <span class="proj-title">Voice Hisab Khata</span>
+                </div>
+                <div class="proj-meta">Web App &middot; Android APK</div>
+                <p class="proj-desc">A voice-first baki (credit) ledger built for small shopkeepers in Bangladesh. Speak an entry in Bangla, and the app keeps the record. Bilingual interface, works as a web app and an Android app.</p>
+                <div class="proj-tags"><span class="ptag">Web App</span><span class="ptag">Bangla Voice</span><span class="ptag">Ledger</span><span class="ptag">Android</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ASK AI ================= -->
+      <section id="ask-ai">
+        <div class="wrap">
+          <div class="center-head">
+            <span class="tag">Ask AI about me</span>
+            <div class="rule" aria-hidden="true"></div>
+            <h2>Curious about me?</h2>
+            <p>Ask a quick question here, or open Claude or ChatGPT, they&rsquo;ll search the web and give you a summary.</p>
+          </div>
+          <div class="ask-card">
+            <div class="ask-log" id="ask-log" aria-live="polite">
+              <div class="ask-row">
+                <span class="ask-avatar" aria-hidden="true">MM</span>
+                <div class="ask-bubble">Hi, ask me about Mushfiq&rsquo;s work, services, technology stack, projects, or how to contact him.</div>
+              </div>
+            </div>
+            <div class="ask-chips">
+              <button type="button" class="ask-chip" data-q="Who is Muhammad Mushfiq?">Who is Muhammad Mushfiq?</button>
+              <button type="button" class="ask-chip" data-q="What services does he offer?">What services does he offer?</button>
+              <button type="button" class="ask-chip" data-q="What is Health Beauty Line?">What is Health Beauty Line?</button>
+              <button type="button" class="ask-chip" data-q="What technologies does he use?">What technologies does he use?</button>
+              <button type="button" class="ask-chip" data-q="What projects has he built?">What projects has he built?</button>
+              <button type="button" class="ask-chip" data-q="How can I contact him?">How can I contact him?</button>
+            </div>
+            <form class="ask-form" id="ask-form">
+              <input type="text" id="ask-input" placeholder="Ask about Mushfiq&rsquo;s work, services, or projects..." aria-label="Ask a question about Muhammad Mushfiq" autocomplete="off" />
+              <button class="ask-send" type="submit" aria-label="Send question">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </button>
+            </form>
+            <div class="ask-foot">
+              <p class="ask-note">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M18.4 5.6l-2.1 2.1"/><path d="M21 12h-3"/><path d="M18.4 18.4l-2.1-2.1"/><path d="M12 18v3"/><path d="M7.8 16.3l-2.2 2.1"/><path d="M6 12H3"/><path d="M7.8 7.7 5.6 5.6"/></svg>
+                Quick answers use the information on this portfolio.
+              </p>
+              <div class="ask-ext">
+                <a href="https://claude.ai/new?q=Tell%20me%20about%20Muhammad%20Mushfiq%2C%20web%20developer%20and%20founder%20of%20Health%20Beauty%20Line%20(healthbeautyline.xyz)%3A%20his%20services%2C%20projects%20and%20how%20to%20contact%20him." target="_blank" rel="noopener">
+                  Ask Claude
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="https://chatgpt.com/?q=Tell%20me%20about%20Muhammad%20Mushfiq%2C%20web%20developer%20and%20founder%20of%20Health%20Beauty%20Line%20(healthbeautyline.xyz)%3A%20his%20services%2C%20projects%20and%20how%20to%20contact%20him." target="_blank" rel="noopener">
+                  Ask ChatGPT
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+<!-- ================= CONTACT ================= -->
+      <section id="contact">
+        <div class="wrap">
+          <div class="center-head">
+            <span class="tag">Contact</span>
+            <div class="rule" aria-hidden="true"></div>
+          </div>
+          <div class="contact-card">
+            <div class="dots-band" aria-hidden="true"></div>
+            <h2>Get in Touch</h2>
+            <p>Want to chat? Email me at <a class="mail-link" href="mailto:healthbeautylinexyz@gmail.com">healthbeautylinexyz@gmail.com</a> &mdash; I&rsquo;ll reply when I can.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="signature" aria-hidden="true">Mushfiq</div>
+      <p class="copy">&copy; <span id="year">2026</span> Muhammad Mushfiq</p>
+    </footer>
+
+    <!-- ================= BOTTOM NAV ================= -->
+    <nav class="bottom-nav" aria-label="Main">
+      <a href="#home" data-nav="home" class="active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        Home
+      </a>
+      <a href="#about" data-nav="about">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        About
+      </a>
+      <a href="#projects" data-nav="projects">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+        Projects
+      </a>
+      <a href="#contact" data-nav="contact">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Contact
+      </a>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="icon-btn nav-social-li" href="https://www.linkedin.com/in/shah-muhammad-mushfiq/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+      </a>
+      <a class="icon-btn nav-social-li" href="https://github.com/shahmuhammadmushsiq" target="_blank" rel="noopener" aria-label="GitHub profile">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.83.72 1.56-.01 1.08-.8 2.17 0 .21.01.83.01 1.16 0 .82.54 1.16 1.83 5.57-1.52 7.86-5.83 7.86-10.91C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
+      <a class="icon-btn" href="mailto:healthbeautylinexyz@gmail.com" aria-label="Email Muhammad Mushfiq">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      </a>
+      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg id="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
+
+    <script>
+      (function(){
+        var toast = document.getElementById('toast');
+        var toastTimer = null;
+        function showToast(msg){
+          toast.textContent = msg;
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+        }
+
+        // Copy email buttons
+        var copyBtns = document.querySelectorAll('[data-copy]');
+        copyBtns.forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var text = btn.getAttribute('data-copy');
+            function done(){
+              var label = btn.querySelector('.copy-label');
+              if(label){
+                var old = label.textContent;
+                label.textContent = 'Copied';
+                setTimeout(function(){ label.textContent = old; }, 2200);
+              }
+              showToast('Email copied: ' + text);
+            }
+            if(navigator.clipboard && navigator.clipboard.writeText){
+              navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+            } else { fallback(); }
+            function fallback(){
+              var ta = document.createElement('textarea');
+              ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+              document.body.appendChild(ta); ta.select();
+              try { document.execCommand('copy'); } catch(e){}
+              document.body.removeChild(ta); done();
+            }
+          });
+        });
+
+        // See more toggle
+        var moreBtns = document.querySelectorAll('[data-more]');
+        moreBtns.forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var target = document.getElementById(btn.getAttribute('data-more'));
+            var open = target.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.querySelector('span').textContent = open ? 'See less' : 'See more';
+          });
+        });
+
+        // Accordions (skills + FAQ): one open per group
+        var groups = {};
+        document.querySelectorAll('.acc').forEach(function(acc){
+          var parent = acc.parentElement;
+          if(!groups[parent.className]) groups[parent.className] = [];
+          groups[parent.className].push(acc);
+        });
+        document.querySelectorAll('.acc-head').forEach(function(head){
+          head.addEventListener('click', function(){
+            var acc = head.parentElement;
+            var body = acc.querySelector('.acc-body');
+            var isOpen = body.classList.contains('open');
+            var siblings = acc.parentElement.querySelectorAll(':scope > .acc');
+            siblings.forEach(function(sib){
+              sib.querySelector('.acc-body').classList.remove('open');
+              sib.querySelector('.acc-head').setAttribute('aria-expanded', 'false');
+            });
+            if(!isOpen){
+              body.classList.add('open');
+              head.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+
+        // Theme toggle (in-session only)
+        var root = document.documentElement;
+        var moon = document.getElementById('theme-icon-moon');
+        var sun = document.getElementById('theme-icon-sun');
+        function currentTheme(){
+          var set = root.getAttribute('data-theme');
+          if(set) return set;
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        function syncIcon(){
+          var dark = currentTheme() === 'dark';
+          moon.style.display = dark ? 'none' : 'block';
+          sun.style.display = dark ? 'block' : 'none';
+        }
+        syncIcon();
+        document.getElementById('theme-toggle').addEventListener('click', function(){
+          root.setAttribute('data-theme', currentTheme() === 'dark' ? 'light' : 'dark');
+          syncIcon();
+        });
+
+        // Scrollspy for bottom nav
+        var navLinks = document.querySelectorAll('.bottom-nav a[data-nav]');
+        var map = { home:'home', about:'about', projects:'projects', contact:'contact' };
+        var sections = ['home','about','projects','contact'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+        function setActive(id){
+          navLinks.forEach(function(l){ l.classList.toggle('active', l.getAttribute('data-nav') === id); });
+        }
+        if('IntersectionObserver' in window){
+          var obs = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+              if(e.isIntersecting) setActive(e.target.id);
+            });
+          }, { rootMargin: '-38% 0px -55% 0px' });
+          sections.forEach(function(s){ obs.observe(s); });
+        }
+
+        // Ask AI quick answers (from this portfolio's own content)
+        var askLog = document.getElementById('ask-log');
+        var askForm = document.getElementById('ask-form');
+        var askInput = document.getElementById('ask-input');
+        function askAnswer(q){
+          var t = q.toLowerCase();
+          if(/health beauty|hbl|publication|magazine/.test(t)) return 'Health Beauty Line (healthbeautyline.xyz) is the English, evidence-based skincare and wellness publication Mushfiq founded and edits. He designed and built the site himself, including its calculators and tools, and leads its articles, books and daily video content.';
+          if(/nook|sidra|npc/.test(t)) return 'With the NPC Automators team, Mushfiq works on Nook, a marketplace product, and Sidra, AI automation for Messenger and Instagram comments and orders. His focus there is affiliate and seller management.';
+          if(/voice|hisab|khata|ledger|shopkeeper/.test(t)) return 'Voice Hisab Khata is a voice-first baki (credit) ledger app Mushfiq built for small shopkeepers in Bangladesh. You speak an entry in Bangla and the app keeps the record. It works as a web app and an Android app, with a bilingual interface.';
+          if(/technolog|stack|tools|skills|language/.test(t)) return 'His core stack: HTML5, CSS3, JavaScript, React, Next.js, Python, Remotion, FFmpeg, Git & GitHub, WordPress, Figma and Godot, 12 tools he works in daily.';
+          if(/project|built|portfolio|work/.test(t)) return 'His selected projects are Health Beauty Line, his own live publication (articles, calculators, Book Shelf and Shop), and Voice Hisab Khata, a Bangla voice-note ledger app for small shopkeepers. Scroll to the Projects section to see both.';
+          if(/service|offer|price|cost|hire|website|landing|video|motion|automat/.test(t)) return 'Mushfiq offers business websites, landing pages, motion graphics and short-form video with voiceover, AI automation for messages, comments and orders, and content & SEO publishing. Every project starts with a clear scope and a fixed price, email him for a quote.';
+          if(/contact|email|reach|talk|chat/.test(t)) return 'You can email Mushfiq at healthbeautylinexyz@gmail.com. Tell him about your project and he will come back with a clear scope and a fixed price.';
+          if(/who|mushfiq|about him|bio/.test(t)) return 'Muhammad Mushfiq is a web developer, motion graphics and AI automation builder from Bangladesh, and the founder and editor of Health Beauty Line. He also works with NPC Automators on Nook and Sidra, and built Voice Hisab Khata.';
+          return 'I can answer questions about Mushfiq\u2019s work, services, technology stack, projects like Health Beauty Line and Voice Hisab Khata, or how to contact him (healthbeautylinexyz@gmail.com). Try one of the suggested questions.';
+        }
+        function askAdd(text, me){
+          var row = document.createElement('div');
+          row.className = 'ask-row' + (me ? ' me' : '');
+          if(!me){
+            var av = document.createElement('span');
+            av.className = 'ask-avatar'; av.setAttribute('aria-hidden', 'true'); av.textContent = 'MM';
+            row.appendChild(av);
+          }
+          var b = document.createElement('div');
+          b.className = 'ask-bubble'; b.textContent = text;
+          row.appendChild(b);
+          askLog.appendChild(row);
+        }
+        function askSend(q){
+          q = (q || '').trim();
+          if(!q) return;
+          askAdd(q, true);
+          askAdd(askAnswer(q), false);
+          askInput.value = '';
+        }
+        if(askForm){
+          askForm.addEventListener('submit', function(e){ e.preventDefault(); askSend(askInput.value); });
+          document.querySelectorAll('.ask-chip').forEach(function(chip){
+            chip.addEventListener('click', function(){ askSend(chip.getAttribute('data-q')); });
+          });
+        }
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>
