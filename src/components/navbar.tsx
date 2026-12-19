@@ -11,20 +11,21 @@ import { DATA } from "@/data/resume";
 
 export default function Navbar() {
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-30">
-      <Dock className="z-50 pointer-events-auto relative h-14 p-2 w-fit mx-auto flex gap-2 border bg-card/90 backdrop-blur-3xl shadow-[0_0_10px_3px] shadow-primary/5">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 px-2">
+      <Dock magnification={56} distance={90} className="z-50 pointer-events-auto relative h-[72px] items-end px-2 pb-2 pt-0 w-fit max-w-[calc(100vw-1rem)] mx-auto flex gap-1.5 sm:gap-2 border bg-card/90 dark:bg-zinc-900/90 dark:border-zinc-800 backdrop-blur-3xl shadow-[0_0_10px_3px] shadow-primary/5 overflow-visible">
         {DATA.navbar.map((item) => {
           const isExternal = item.href.startsWith("http");
           return (
             <Tooltip key={item.href}>
               <TooltipTrigger asChild>
                 <a
+                  className="block rounded-3xl transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   href={item.href}
                   aria-label={item.label}
                   target={isExternal ? "_blank" : undefined}
                   rel={isExternal ? "noopener noreferrer" : undefined}
                 >
-                  <DockIcon className="rounded-3xl cursor-pointer size-full bg-background p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
+                  <DockIcon className="rounded-3xl cursor-pointer bg-background dark:bg-zinc-900 p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
                     <item.icon className="size-full rounded-sm overflow-hidden object-contain" />
                   </DockIcon>
                 </a>
@@ -53,12 +54,13 @@ export default function Navbar() {
               <Tooltip key={`social-${name}-${index}`}>
                 <TooltipTrigger asChild>
                   <a
+                    className="block rounded-3xl transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     href={social.url}
                     aria-label={name}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
                   >
-                    <DockIcon className="rounded-3xl cursor-pointer size-full bg-background p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
+                    <DockIcon className="rounded-3xl cursor-pointer bg-background dark:bg-zinc-900 p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
                       <IconComponent className="size-full rounded-sm overflow-hidden object-contain" />
                     </DockIcon>
                   </a>
@@ -80,7 +82,7 @@ export default function Navbar() {
         />
         <Tooltip>
           <TooltipTrigger asChild>
-            <DockIcon className="rounded-3xl cursor-pointer size-full bg-background p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
+            <DockIcon className="rounded-3xl cursor-pointer bg-background dark:bg-zinc-900 p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
               <ModeToggle className="size-full cursor-pointer" />
             </DockIcon>
           </TooltipTrigger>
@@ -97,3 +99,4 @@ export default function Navbar() {
     </div>
   );
 }
+
