@@ -1,0 +1,12 @@
+{
+  "name": "Muhammad Mushfiq",
+  "short_name": "Mushfiq",
+  "description": "Muhammad Mushfiq, founder and editor of Health Beauty Line. Websites, motion graphics and AI automation, based in Bangladesh.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#29835F",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,20 +1,8 @@
-# Muhammad Mushfiq — Portfolio
+# Muhammad Mushfiq | Web Developer, Motion Graphics & AI Automation
 
-Personal portfolio website for **Muhammad Mushfiq** — web developer, motion graphics designer and AI automation builder from Bangladesh, founder of [Health Beauty Line](https://healthbeautyline.xyz).
+Personal portfolio website for **Muhammad Mushfiq**, founder and editor of [Health Beauty Line](https://healthbeautyline.xyz), helping businesses grow with websites, motion graphics and AI automation. He also works with the [NPC Automators](https://npcautomators.com) team on Nook and Sidra. Based in Bangladesh, working remotely.
 
-Built with Next.js, shadcn/ui and Magic UI, deployed on Vercel. Based on the [dillionverma/portfolio](https://github.com/dillionverma/portfolio) template (MIT).
-
-## What's inside
-
-- **Home** — about, work, skills, demo websites, contact
-- **Demo websites** (`public/demos/`) — six complete sample sites built as portfolio pieces: Vowline (wedding planning), GlowSkin Clinic, Luxe Salon & Spa, IronPeak Gym, Saffron Table restaurant and Seaside Pearl Resort
-- **Blog** — the nav links to the [Health Beauty Line blog](https://healthbeautyline.xyz/blog)
-
-## Featured writing on Health Beauty Line
-
-- [Copper Peptides for Skin: What the Evidence Actually Says](https://healthbeautyline.xyz/blog/copper-peptides-skin-evidence)
-- [Azelaic Acid for Acne, Rosacea and Dark Marks](https://healthbeautyline.xyz/blog/azelaic-acid-acne-rosacea-dark-marks)
-- [PDRN Serum Guide](https://healthbeautyline.xyz/blog/pdrn-serum-guide)
+Built with Next.js, shadcn/ui and Magic UI, exported as a fully static site. Based on the [dillionverma/portfolio](https://github.com/dillionverma/portfolio) template (MIT, see LICENSE).
 
 ## Run locally
 
@@ -23,6 +11,18 @@ npm install
 npm run dev
 ```
 
+## Build
+
+```bash
+npm run build
+```
+
+Static output is written to `out/`.
+
 ## Edit content
 
-All personal content lives in one file: `src/data/resume.tsx` — name, bio, skills, work, projects and social links.
+All personal content lives in one file: `src/data/resume.tsx` (name, bio, skills, work, projects, pricing and social links), mirrored in `src/data/plain.ts`, `src/data/tech-list.ts` and `src/data/ask-ai-answers.ts`.
+
+## Contact form
+
+The hanging envelope and contact-section forms deliver visitor messages to healthbeautylinexyz@gmail.com through FormSubmit.

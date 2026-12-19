@@ -1,0 +1,31 @@
+# Muhammad Mushfiq
+
+> Muhammad Mushfiq is the founder and editor of Health Beauty Line, an English, evidence-based skincare and wellness publication (science-backed, minus the hype). He builds websites, motion graphics and AI automation for businesses, works with the NPC Automators team on Nook and Sidra, and built Voice Hisab Khata, a Bangla voice-note ledger app for small shopkeepers.
+
+## Key facts
+- Name: Muhammad Mushfiq
+- Role: Founder & Editor, Health Beauty Line; Affiliate & Seller Management at NPC Automators (Nook and Sidra); freelance web developer, motion graphics and AI automation builder
+- Location: Bangladesh (works remotely, available for new projects)
+- Email: [healthbeautylinexyz@gmail.com](mailto:healthbeautylinexyz@gmail.com)
+- LinkedIn: [linkedin.com/in/shah-muhammad-mushfiq](https://www.linkedin.com/in/shah-muhammad-mushfiq/)
+- GitHub: [github.com/shahmuhammadmushsiq](https://github.com/shahmuhammadmushsiq)
+- Instagram: [instagram.com/muhammad_mushfiq_hbl](https://instagram.com/muhammad_mushfiq_hbl)
+- Websites: [healthbeautyline.xyz](https://healthbeautyline.xyz), [npcautomators.com](https://npcautomators.com)
+
+## Services
+- Business Websites: fast, clear websites that explain what a business does and make it easy for customers to contact it. Packages $100, $180, $300.
+- Landing Pages: one focused page for one offer. Packages $80, $90, $150.
+- Motion Graphics & Video: short-form videos and motion graphics with clean animation, sound design and clear voiceover.
+- AI Automation: replying to messages and comments, taking orders, and connecting existing tools.
+- Content & SEO Publishing: researched, evidence-based articles and pages.
+- Digital Marketing: content, social media and search marketing.
+
+## Technology stack
+Core stack, 12 tools used daily: HTML, CSS, JavaScript, React, Next.js, Python, Remotion, FFmpeg, Git & GitHub, WordPress, Figma, Godot.
+
+## Featured projects
+- [Health Beauty Line](https://healthbeautyline.xyz): his own publication, journal articles on skincare, sleep, gut health and clean living, plus interactive calculators, a Book Shelf and a curated Shop.
+- Voice Hisab Khata: voice-first Bangla baki (credit) ledger for small shopkeepers, web app and Android app.
+
+## Contact
+Email [healthbeautylinexyz@gmail.com](mailto:healthbeautylinexyz@gmail.com) or connect on [LinkedIn](https://www.linkedin.com/in/shah-muhammad-mushfiq/).

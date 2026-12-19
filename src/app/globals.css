@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@plugin "@tailwindcss/typography";
+/* Typography plugin moved to blog/blog.css — prose is blog-only now,
+   keeping it out of the home CSS bundle. */
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -44,71 +44,72 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #ffffff;
+  --foreground: #050505;
+  --card: #ffffff;
+  --card-foreground: #050505;
+  --popover: #ffffff;
+  --popover-foreground: #050505;
+  --primary: #29835F;
+  --primary-foreground: #ffffff;
+  --secondary: #eef5f1;
+  --secondary-foreground: #050505;
+  --muted: #eef5f1;
+  --muted-foreground: #46554d;
+  --accent: #e3efe8;
+  --accent-foreground: #050505;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --border: rgba(41, 131, 95, 0.28);
+  --input: rgba(41, 131, 95, 0.28);
+  --ring: #29835F;
+  --chart-1: #29835F;
+  --chart-2: #43C98A;
+  --chart-3: #050505;
+  --chart-4: #35B57F;
+  --chart-5: #1d5c43;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #050505;
+  --sidebar-primary: #29835F;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e3efe8;
+  --sidebar-accent-foreground: #050505;
+  --sidebar-border: rgba(41, 131, 95, 0.28);
+  --sidebar-ring: #29835F;
 }
 
 .dark {
-  --background: oklch(0.18 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  /* NPC theme, dark: near-black base, NPC green accent (brighter tint) */
+  --background: #050505;
+  --foreground: #f5f7f6;
+  --card: #0a0f0d;
+  --card-foreground: #f5f7f6;
+  --popover: #0a0f0d;
+  --popover-foreground: #f5f7f6;
+  --primary: #43C98A;
+  --primary-foreground: #050505;
+  --secondary: #12241b;
+  --secondary-foreground: #f5f7f6;
+  --muted: #101915;
+  --muted-foreground: #a7b8ae;
+  --accent: #163024;
+  --accent-foreground: #f5f7f6;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --border: rgba(67, 201, 138, 0.22);
+  --input: rgba(67, 201, 138, 0.22);
+  --ring: #43C98A;
+  --chart-1: #43C98A;
+  --chart-2: #29835F;
+  --chart-3: #f5f7f6;
+  --chart-4: #35B57F;
+  --chart-5: #1d5c43;
+  --sidebar: #0a0f0d;
+  --sidebar-foreground: #f5f7f6;
+  --sidebar-primary: #43C98A;
+  --sidebar-primary-foreground: #050505;
+  --sidebar-accent: #163024;
+  --sidebar-accent-foreground: #f5f7f6;
+  --sidebar-border: rgba(67, 201, 138, 0.22);
+  --sidebar-ring: #43C98A;
 }
 
 @layer base {
@@ -174,7 +175,7 @@
   }
 
   .prose blockquote {
-    @apply border-l-4 border-amber-500! pl-4 italic bg-muted/50 p-4 rounded-md rounded-l-none;
+    @apply border-l-4 border-[#29835F]! pl-4 italic bg-muted/50 p-4 rounded-md rounded-l-none;
   }
 
   .prose blockquote p {
@@ -233,4 +234,373 @@
     @apply border-b-0;
   }
 
+}
+/* Headline accent word — NPC green in both modes */
+.accent-word {
+  color: var(--primary);
+}
+
+/* Tessel-style glass cards (Code & Chill reel): generously rounded,
+   translucent sage-tinted surface, soft layered shadow, gentle lift.
+   Adapted to NPC theme — light: white/pale sage; dark: near-black. */
+.tessel-card {
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(238, 245, 241, 0.75) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(29, 60, 45, 0.05),
+    0 10px 28px -10px rgba(29, 60, 45, 0.16),
+    0 28px 52px -28px rgba(29, 60, 45, 0.22);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dark .tessel-card {
+  border-color: rgba(67, 201, 138, 0.16);
+  background: linear-gradient(
+    160deg,
+    rgba(19, 30, 25, 0.85) 0%,
+    rgba(8, 13, 11, 0.92) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 12px 32px -12px rgba(0, 0, 0, 0.65),
+    0 30px 56px -30px rgba(0, 0, 0, 0.8),
+    0 18px 44px -24px rgba(67, 201, 138, 0.14);
+}
+@media (hover: hover) {
+  .tessel-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 2px 4px rgba(29, 60, 45, 0.06),
+      0 18px 38px -12px rgba(29, 60, 45, 0.24),
+      0 38px 64px -30px rgba(29, 60, 45, 0.3);
+  }
+  .dark .tessel-card-hover:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 2px 4px rgba(0, 0, 0, 0.55),
+      0 20px 44px -14px rgba(0, 0, 0, 0.75),
+      0 42px 72px -34px rgba(0, 0, 0, 0.9),
+      0 24px 54px -24px rgba(67, 201, 138, 0.22);
+  }
+}
+.tessel-card-hover:active {
+  transform: translateY(-1px) scale(0.995);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tessel-card {
+    transition: none;
+  }
+  .tessel-card-hover:hover,
+  .tessel-card-hover:active {
+    transform: none;
+  }
+}
+
+/* Theme toggle reveal — circle-blur view transition from the top-right,
+   matching the original toggle animation (700ms). */
+html[data-theme-vt="circle-blur"]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-vt="circle-blur"]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: theme-circle-blur-reveal 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes theme-circle-blur-reveal {
+  from {
+    clip-path: circle(0% at var(--theme-vt-origin, 100% 0%));
+    filter: blur(8px);
+  }
+  to {
+    clip-path: circle(150% at var(--theme-vt-origin, 100% 0%));
+    filter: blur(0px);
+  }
+}
+
+/* Scroll-reveal stagger: fade-up once when scrolled into view.
+   Hidden state applies only when html.js-reveal is set by the inline
+   head script, so content is never hidden if JS fails. */
+html.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.js-reveal .reveal.is-revealed,
+html.reveal-all .reveal {
+  opacity: 1;
+  transform: none;
+}
+/* Above-fold reveal elements: shown instantly at init (no fade),
+   so LCP/contrast never wait on the transition. */
+html.js-reveal .reveal.instant {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Tactile press: skeuomorphic pressed-in inset shadow on tap/active. */
+.pressable,
+.pressable-dark,
+.pressable-primary {
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+.pressable:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px rgba(29, 60, 45, 0.22),
+    inset 0 1px 2px rgba(29, 60, 45, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.55);
+}
+.dark .pressable:active {
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    inset 0 1px 2px rgba(0, 0, 0, 0.5),
+    inset 0 -1px 0 rgba(67, 201, 138, 0.18);
+}
+.pressable-dark:active {
+  transform: translateY(1px) scale(0.96);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.7),
+    inset 0 1px 2px rgba(0, 0, 0, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+}
+.pressable-primary:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.35),
+    inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pressable:active,
+  .pressable-dark:active,
+  .pressable-primary:active {
+    transform: none;
+  }
+}
+
+/* "Available for work" avatar status dot pulse ring.
+   (No position here — the dot itself is absolutely positioned on the
+   avatar corner, which anchors the ::after ring.) */
+.available-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid var(--primary);
+  opacity: 0;
+  animation: available-pulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes available-pulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.65;
+  }
+  70%,
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .available-dot::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Hero entrance (CSS-only, runs before hydration so LCP is not gated
+   on JS — replaces the old motion-based blur-fade). Opacity starts at
+   0.01, not 0, so the browser counts the paint for LCP. */
+@keyframes hero-fade {
+  from {
+    opacity: 0.01;
+    transform: translateY(var(--hero-y, 6px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-fade {
+  animation: hero-fade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--hero-delay, 0.04s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade {
+    animation: none;
+  }
+}
+
+/* CSS collapsible (grid-rows trick) — replaces motion AnimatePresence.
+   Content stays in the DOM for SEO/screen readers; visibility flips
+   after the close transition so collapsed content is not focusable. */
+.collapsible {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.35s ease,
+    visibility 0s linear 0.45s;
+}
+.collapsible.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.35s ease,
+    visibility 0s;
+}
+.collapsible > div {
+  overflow: hidden;
+  min-height: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .collapsible {
+    transition: none;
+  }
+}
+
+/* Dynamic-Island available status: exact iPhone-style geometry.
+   The green dot stays FIXED on the avatar corner and sits at the
+   CENTER of the pill's circular end-cap at all times:
+   pill height = 2 x end-cap radius, and the pill is offset by
+   (dot size - pill height) / 2 so the semicircle's centre is the
+   dot centre. Only pill width animates; the dot never moves.
+   Mobile (avatar left): pill grows rightward from the left cap.
+   md+ (avatar right): pill grows leftward from the right cap. */
+.available-island .island-text {
+  position: absolute;
+  top: 50%;
+  /* (20px dot - 32px pill) / 2 = -6px: left cap centre = dot centre. */
+  left: -0.375rem;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  height: 2rem;
+  width: 2rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(23, 28, 26, 0.95);
+  border: 1px solid transparent;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translateY(-50%);
+  transition:
+    width 0.55s cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 0.2s ease,
+    border-color 0.3s ease;
+}
+.available-island .island-text::before {
+  content: "";
+  flex: 0 0 2.125rem;
+}
+.available-island.expanded .island-text {
+  width: 10.875rem;
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+@media (min-width: 768px) {
+  .available-island .island-text {
+    left: auto;
+    /* (24px dot - 36px pill) / 2 = -6px: right cap centre = dot centre. */
+    right: -0.375rem;
+    height: 2.25rem;
+    width: 2.25rem;
+  }
+  .available-island .island-text::before {
+    flex-basis: 1.125rem;
+  }
+  .available-island .island-text::after {
+    content: "";
+    flex: 0 0 2.5rem;
+  }
+  .available-island.expanded .island-text {
+    width: 10.875rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .available-island .island-text {
+    transition: none;
+  }
+}
+
+/* Reserve scrollbar space so the fixed centred nav never shifts
+   when the scrollbar appears (CLS). */
+html {
+  scrollbar-gutter: stable;
+}
+/* Full tech stack expanded: hide the server-rendered core card. */
+#tech-stack[data-expanded="true"] .core-stack-wrap {
+  display: none;
+}
+
+/* Available island anchor (server markup, JS toggles .expanded).
+   The anchor box IS the dot footprint and never moves or resizes;
+   only the pill layer (.island-text, above) grows sideways. */
+.available-island {
+  position: absolute;
+  z-index: 20;
+  bottom: 0.25rem;
+  left: 72px;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.available-island .island-dot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 9999px;
+  background: var(--primary);
+  border: 3px solid var(--background);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+@media (min-width: 768px) {
+  .available-island {
+    bottom: 0.375rem;
+    left: auto;
+    right: 0.375rem;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+/* Skip rendering work for below-fold sections until near viewport. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+.cv-auto-sm {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 450px;
+}
+.cv-auto-lg {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1600px;
 }

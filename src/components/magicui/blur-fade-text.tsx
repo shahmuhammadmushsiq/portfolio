@@ -1,86 +1,48 @@
-"use client";
-
 import { cn } from "@/lib/utils";
-import { motion, Variants } from "motion/react";
-import { useMemo } from "react";
 
-interface BlurFadeTextProps {
+/**
+ * Hero text entrance — pure CSS animation (see .hero-fade in
+ * globals.css), semantic element via `as` (h1 for the name, p for
+ * the subtitle) for SEO/accessibility. Optional substring rendered
+ * with the .accent-word NPC-green accent.
+ */
+export default function BlurFadeText({
+  text,
+  className,
+  highlight,
+  delay = 0,
+  yOffset = 8,
+  as: Tag = "p",
+}: {
   text: string;
   className?: string;
-  variant?: {
-    hidden: { y: number };
-    visible: { y: number };
-  };
+  highlight?: string;
   duration?: number;
   characterDelay?: number;
   delay?: number;
   yOffset?: number;
   animateByCharacter?: boolean;
-}
-const BlurFadeText = ({
-  text,
-  className,
-  variant,
-  duration = 0.4,
-  characterDelay = 0.03,
-  delay = 0,
-  yOffset = 8,
-  animateByCharacter = false,
-}: BlurFadeTextProps) => {
-  const defaultVariants: Variants = {
-    hidden: { y: -yOffset, opacity: 0, filter: "blur(8px)" },
-    visible: { y: 0, opacity: 1, filter: "blur(0px)" },
-  };
-  const combinedVariants = variant || defaultVariants;
-  const characters = useMemo(() => Array.from(text), [text]);
-
-  if (animateByCharacter) {
-    return (
-      <div className="flex">
-        {characters.map((char, i) => {
-          const charVariants: Variants = {
-            hidden: { y: -yOffset, opacity: 0, filter: "blur(8px)" },
-            visible: { y: 0, opacity: 1, filter: "blur(0px)" },
-          };
-          return (
-            <motion.span
-              key={i}
-              initial="hidden"
-              animate="visible"
-              variants={charVariants}
-              transition={{
-                duration,
-                delay: delay + i * characterDelay,
-                ease: "easeOut",
-              }}
-              className={cn("inline-block", className)}
-              style={{ width: char.trim() === "" ? "0.2em" : "auto" }}
-            >
-              {char}
-            </motion.span>
-          );
-        })}
-      </div>
-    );
-  }
-
+  as?: "h1" | "h2" | "p" | "span";
+}) {
   return (
-    <div className="flex">
-      <motion.span
-        initial="hidden"
-        animate="visible"
-        variants={combinedVariants}
-        transition={{
-          duration,
-          delay,
-          ease: "easeOut",
-        }}
-        className={cn("inline-block", className)}
-      >
-        {text}
-      </motion.span>
-    </div>
+    <Tag
+      className={cn("hero-fade", className)}
+      style={
+        {
+          "--hero-delay": `${delay}s`,
+          "--hero-y": `${-yOffset}px`,
+        } as React.CSSProperties
+      }
+    >
+      {highlight && text.includes(highlight) ? (
+        <>
+          {text.split(highlight)[0]}
+          <span className="accent-word">{highlight}</span>
+          {text.split(highlight).slice(1).join(highlight)}
+        </>
+      ) : (
+        text
+      )}
+    </Tag>
   );
-};
-
-export default BlurFadeText;
+}

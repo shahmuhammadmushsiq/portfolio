@@ -1,14 +1,13 @@
-import BlurFade from "@/components/magicui/blur-fade";
+import Reveal from "@/components/reveal";
 import { ProjectCard } from "@/components/project-card";
 import { DATA } from "@/data/resume";
 
-const BLUR_FADE_DELAY = 0.04;
 
 export default function ProjectsSection() {
     return (
         <section id="projects">
             <div className="flex min-h-0 flex-col gap-y-8">
-                <div className="flex flex-col gap-y-4 items-center justify-center">
+                <Reveal className="flex flex-col gap-y-4 items-center justify-center">
                     <div className="flex items-center w-full">
                         <div
                             className="flex-1 h-px bg-linear-to-r from-transparent from-5% via-border via-95% to-transparent"
@@ -25,20 +24,16 @@ export default function ProjectsSection() {
                     <div className="flex flex-col gap-y-3 items-center justify-center">
                         <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Selected projects</h2>
                         <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
-                            One live dynamic website I run myself, plus six
-                            complete landing-page demos for fictional
-                            businesses. Each demo is a working site I designed
-                            and built as a single file — the kind of website I
-                            can build for a real brand.
+                            Real products I have built and run myself, live and in use today.
                         </p>
                     </div>
-                </div>
+                </Reveal>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr">
                     {DATA.projects.map((project, id) => (
-                        <BlurFade
+                        <Reveal
                             key={project.title}
-                            delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-                            className="h-full"
+                            delay={(id % 2) * 80 + Math.floor(id / 2) * 40}
+                            className={id === 2 ? "h-full sm:col-span-2" : "h-full"}
                         >
                             <ProjectCard
                                 href={project.href}
@@ -51,7 +46,7 @@ export default function ProjectsSection() {
                                 video={project.video}
                                 links={project.links}
                             />
-                        </BlurFade>
+                        </Reveal>
                     ))}
                 </div>
             </div>

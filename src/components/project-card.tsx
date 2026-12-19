@@ -1,31 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
-"use client";
-
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
-import Markdown from "react-markdown";
-
-function ProjectImage({ src, alt }: { src: string; alt: string }) {
-  const [imageError, setImageError] = useState(false);
-
-  if (!src || imageError) {
-    return <div className="w-full h-48 bg-muted" />;
-  }
-
-  return (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      className="w-full h-48 object-cover"
-      onError={() => setImageError(true)}
-    />
-  );
-}
 
 interface Props {
   title: string;
@@ -50,25 +27,25 @@ export function ProjectCard({
   description,
   dates,
   tags,
-  link,
   image,
   video,
   links,
   className,
 }: Props) {
   return (
-    <div
+    <article
       className={cn(
-        "flex flex-col h-full border border-border rounded-xl overflow-hidden hover:ring-2 cursor-pointer hover:ring-muted transition-all duration-200",
+        "tessel-card tessel-card-hover flex flex-col h-full overflow-hidden",
         className
       )}
     >
-      <div className="relative shrink-0">
+      <div className="relative shrink-0 p-2.5 pb-0">
         <Link
           href={href || "#"}
           target="_blank"
           rel="noopener noreferrer"
-          className="block"
+          aria-label={`${title} — open project`}
+          className="block overflow-hidden rounded-[1.1rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {video ? (
             <video
@@ -77,26 +54,37 @@ export function ProjectCard({
               loop
               muted
               playsInline
+              width={640}
+              height={400}
               className="w-full h-48 object-cover"
             />
           ) : image ? (
-            <ProjectImage src={image} alt={title} />
+            <img
+              src={image}
+              alt={`${title} project screenshot`}
+              width={640}
+              height={400}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-48 object-cover"
+            />
           ) : (
-            <div className="w-full h-48 bg-muted" />
+            <div className="w-full h-48 bg-muted" aria-hidden />
           )}
         </Link>
         {links && links.length > 0 && (
-          <div className="absolute top-2 right-2 flex flex-wrap gap-2">
+          <div className="absolute top-4.5 right-4.5 flex flex-wrap gap-2">
             {links.map((link, idx) => (
               <Link
                 href={link.href}
                 key={idx}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
+                aria-label={`${title} — ${link.type}`}
+                className="flex min-h-11 items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Badge
-                  className="flex items-center gap-1.5 text-xs bg-black text-white hover:bg-black/90"
+                  className="flex items-center gap-1.5 text-xs rounded-full bg-black/85 backdrop-blur-sm text-white shadow-md hover:bg-black/90"
                   variant="default"
                 >
                   {link.icon}
@@ -117,29 +105,30 @@ export function ProjectCard({
             href={href || "#"}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+            className="-mr-3 -mt-3 flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             aria-label={`Open ${title}`}
           >
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
-        <div className="text-xs flex-1 prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-          <Markdown>{description}</Markdown>
-        </div>
+        <p className="text-xs flex-1 text-pretty font-sans leading-relaxed text-muted-foreground">
+          {description}
+        </p>
         {tags && tags.length > 0 && (
-          <div className="flex flex-wrap gap-1 mt-auto">
+          <ul className="flex flex-wrap gap-1 mt-auto" aria-label="Tags">
             {tags.map((tag) => (
-              <Badge
-                key={tag}
-                className="text-[11px] font-medium border border-border h-6 w-fit px-2"
-                variant="outline"
-              >
-                {tag}
-              </Badge>
+              <li key={tag}>
+                <Badge
+                  className="text-[11px] font-medium rounded-full border border-border/70 bg-white/50 dark:bg-white/5 h-6 w-fit px-2.5"
+                  variant="outline"
+                >
+                  {tag}
+                </Badge>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </div>
-    </div>
+    </article>
   );
 }

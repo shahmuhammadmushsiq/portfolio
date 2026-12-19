@@ -1,63 +1,36 @@
-"use client";
+import { cn } from "@/lib/utils";
 
-import { AnimatePresence, motion, useInView, Variants } from "motion/react";
-import { useRef } from "react";
-
-interface BlurFadeProps {
+/**
+ * Hero entrance fade — pure CSS animation (see .hero-fade in
+ * globals.css) so it runs before hydration and never gates LCP on
+ * JS. Replaces the old motion-based version; same visual.
+ */
+export default function BlurFade({
+  children,
+  className,
+  delay = 0,
+  yOffset = 6,
+}: {
   children: React.ReactNode;
   className?: string;
-  variant?: {
-    hidden: { y: number };
-    visible: { y: number };
-  };
   duration?: number;
   delay?: number;
   yOffset?: number;
   inView?: boolean;
   inViewMargin?: string;
   blur?: string;
-}
-const BlurFade = ({
-  children,
-  className,
-  variant,
-  duration = 0.4,
-  delay = 0,
-  yOffset = 6,
-  inView = false,
-  inViewMargin = "-50px",
-  blur = "6px",
-}: BlurFadeProps) => {
-  const ref = useRef(null);
-  const inViewResult = useInView(ref, {
-    once: true,
-    ...(inViewMargin ? { margin: inViewMargin as any } : {})
-  });
-  const isInView = !inView || inViewResult;
-  const defaultVariants: Variants = {
-    hidden: { y: -yOffset, opacity: 0, filter: `blur(${blur})` },
-    visible: { y: 0, opacity: 1, filter: `blur(0px)` },
-  };
-  const combinedVariants = variant || defaultVariants;
+}) {
   return (
-    <AnimatePresence>
-      <motion.div
-        ref={ref}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        exit="hidden"
-        variants={combinedVariants}
-        transition={{
-          delay: 0.04 + delay,
-          duration,
-          ease: "easeOut",
-        }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <div
+      className={cn("hero-fade", className)}
+      style={
+        {
+          "--hero-delay": `${0.04 + delay}s`,
+          "--hero-y": `${yOffset}px`,
+        } as React.CSSProperties
+      }
+    >
+      {children}
+    </div>
   );
-};
-
-export default BlurFade;
+}
