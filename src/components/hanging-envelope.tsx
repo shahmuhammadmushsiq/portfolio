@@ -29,7 +29,10 @@ export function ContactFormFields({ idPrefix }: { idPrefix: string }) {
     if (data.get("_honey")) return;
     setStatus("sending");
     try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
       const response = await fetch(CONTACT_FORM_ENDPOINT, {
+        signal: controller.signal,
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
@@ -43,7 +46,10 @@ export function ContactFormFields({ idPrefix }: { idPrefix: string }) {
           _captcha: "false",
         }),
       });
-      if (!response.ok) throw new Error("send failed");
+      clearTimeout(timer);
+      const result = await response.json().catch(() => null);
+      if (!response.ok || (result && result.success === false))
+        throw new Error("send failed");
       setStatus("sent");
       form.reset();
     } catch {

@@ -67,6 +67,7 @@ export default function Navbar() {
   // from the button itself, like the original toggle.
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));
+    if (window.location.pathname.startsWith("/projects")) setActive("projects");
   }, []);
 
   const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -140,6 +141,7 @@ export default function Navbar() {
   // the short hero let About cross the band).
   useEffect(() => {
     const computeActive = (): SectionId => {
+      if (window.location.pathname.startsWith("/projects")) return "projects";
       const y = window.scrollY;
       if (y < 80) return "hero";
       const doc = document.documentElement;
@@ -216,7 +218,8 @@ export default function Navbar() {
     clickLoadRef.current ??= (async () => {
       try {
         ctxRef.current ??= new AudioContext();
-        const res = await fetch("/click-wood-tick.mp3");
+        const { CLICK_TICK_DATA_URI } = await import("@/data/sound-base64");
+        const res = await fetch(CLICK_TICK_DATA_URI);
         const data = await res.arrayBuffer();
         clickBufferRef.current = await ctxRef.current.decodeAudioData(data);
       } catch {
@@ -268,16 +271,21 @@ export default function Navbar() {
     if (reduced) spyLockRef.current = false;
   };
 
-  const toggleSound = () => {
+  const toggleSound = async () => {
     if (!audioRef.current) {
-      const audio = new Audio("/ambient-loop.mp3");
+      let src = "/ambient-loop.mp3";
+      try {
+        const { AMBIENT_LOOP_DATA_URI } = await import("@/data/sound-base64");
+        src = AMBIENT_LOOP_DATA_URI;
+      } catch { /* fall back to public file */ }
+      const audio = new Audio(src);
       audio.loop = true;
       audio.preload = "auto";
       audioRef.current = audio;
     }
     const audio = audioRef.current;
     // Barely-there background presence — faint even at full volume.
-    audio.volume = 0.015;
+    audio.volume = 0.12;
     if (soundOn) {
       playClick();
       audio.pause();
@@ -311,7 +319,7 @@ export default function Navbar() {
   ];
 
   const iconBtn =
-    "pressable-dark relative flex size-11 shrink-0 items-center justify-center rounded-full text-neutral-300 hover:z-20 hover:bg-white/10 hover:text-white active:bg-white/15 focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#43C98A] max-[559px]:-mx-[2px] max-[380px]:-mx-[5px]";
+    "pressable-dark relative flex size-11 shrink-0 items-center justify-center rounded-full text-neutral-300 hover:z-20 hover:bg-white/10 hover:text-white active:bg-white/15 focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] max-[559px]:-mx-[2px] max-[380px]:-mx-[5px]";
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-30 flex justify-center px-2">
@@ -323,7 +331,7 @@ export default function Navbar() {
         {(
           <span
             aria-hidden
-            className="absolute top-1 left-0 h-11 rounded-full bg-[#29835F] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_16px_-6px_rgba(41,131,95,0.8)] transition-[transform,width] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            className="absolute top-1 left-0 h-11 rounded-full bg-[#2563EB] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_16px_-6px_rgba(37,99,235,0.8)] transition-[transform,width] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
             style={{ width: seg.w, transform: `translateX(${seg.x}px)` }}
           />
         )}
@@ -333,8 +341,10 @@ export default function Navbar() {
             ref={(el) => {
               btnRefs.current[id] = el;
             }}
-            href={`#${id}`}
+            href={id === "projects" ? "/projects" : `/#${id}`}
             onClick={(e) => {
+              if (id === "projects") { playClick(); return; }
+              if (!document.getElementById(id)) { playClick(); return; }
               e.preventDefault();
               goTo(id);
             }}
@@ -343,7 +353,7 @@ export default function Navbar() {
             aria-current={active === id ? "true" : undefined}
             data-nav-id={id}
             className={cn(
-              "pressable-dark relative z-10 flex size-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#43C98A] max-[559px]:-mx-[2px] max-[380px]:-mx-[5px] md:h-11 md:w-auto md:px-3.5",
+              "pressable-dark relative z-10 flex size-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] max-[559px]:-mx-[2px] max-[380px]:-mx-[5px] md:h-11 md:w-auto md:px-3.5",
               active === id
                 ? "text-white"
                 : "text-neutral-300 hover:text-white active:opacity-70"
@@ -379,7 +389,7 @@ export default function Navbar() {
           onClick={toggleTheme}
           aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
           title={isDark ? "Light mode" : "Dark mode"}
-          className="pressable-dark relative flex size-11 shrink-0 items-center justify-center rounded-full text-neutral-300 hover:z-20 hover:bg-white/10 hover:text-white active:bg-white/15 focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#43C98A] max-[559px]:-mx-[2px] max-[380px]:-mx-[5px]"
+          className="pressable-dark relative flex size-11 shrink-0 items-center justify-center rounded-full text-neutral-300 hover:z-20 hover:bg-white/10 hover:text-white active:bg-white/15 focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] max-[559px]:-mx-[2px] max-[380px]:-mx-[5px]"
         >
           <span className="relative block size-5" aria-hidden="true">
             <Moon
@@ -406,7 +416,7 @@ export default function Navbar() {
           aria-label={soundOn ? "Turn sound off" : "Turn sound on"}
           title={soundOn ? "Sound off" : "Sound on"}
           aria-pressed={soundOn}
-          className={cn(iconBtn, soundOn && "bg-white/10 text-[#43C98A]")}
+          className={cn(iconBtn, soundOn && "bg-white/10 text-[#38BDF8]")}
         >
           {soundOn ? (
             <Volume2 className="size-[18px]" aria-hidden />

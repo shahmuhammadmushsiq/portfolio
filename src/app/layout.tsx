@@ -1,4 +1,4 @@
-import { ContributionGrid } from "@/components/magicui/contribution-grid";
+import WaterSmokeBackground from "@/components/water-smoke-background";
 import Navbar from "@/components/navbar";
 import Interactions from "@/components/interactions";
 import { DATA } from "@/data/resume";
@@ -11,8 +11,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#050505" },
+    { media: "(prefers-color-scheme: light)", color: "#eaf4ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#04101f" },
   ],
 };
 
@@ -250,21 +250,7 @@ export default function RootLayout({
           >
             Skip to content
           </a>
-          {/* Animated GitHub-contribution-style dot grid behind the hero,
-              both modes; feathered fade before the text below. */}
-          <div
-            aria-hidden
-            className="absolute inset-x-0 top-0 z-0 h-[170px] overflow-hidden sm:h-[230px]"
-          >
-            <ContributionGrid
-              className="h-full w-full"
-              cellSize={5}
-              gap={4}
-              maxOpacity={0.72}
-              fadeStart={0.42}
-              fadeEnd={0.96}
-            />
-          </div>
+          <WaterSmokeBackground />
           <div id="main-content" tabIndex={-1} className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6 outline-none">
             {children}
           </div>

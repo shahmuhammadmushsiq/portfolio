@@ -4,7 +4,6 @@ import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { DATA } from "@/data/resume";
 import AskAiLazy from "@/components/section/ask-ai-lazy";
 import ContactSection from "@/components/section/contact-section";
-import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
 import {
   AboutExpandable,
@@ -75,8 +74,7 @@ export default function Page() {
                   Email me about your project
                 </a>
                 <a
-                  href="#projects"
-                  data-smooth-scroll="projects"
+                  href="/projects"
                   className="pressable inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background/60 px-5 text-sm font-semibold text-foreground transition hover:border-primary/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   See my work
@@ -170,8 +168,18 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section id="projects" className="cv-auto-lg">
-        <ProjectsSection />
+      <section id="projects" className="cv-auto-sm">
+        <div className="flex min-h-0 flex-col gap-y-4">
+          <Reveal>
+            <h2 className="text-xl font-semibold">Selected projects</h2>
+          </Reveal>
+          <Reveal delay={60}>
+            <div className="border bg-background border-border rounded-xl p-5 flex flex-col items-start gap-3">
+              <p className="text-sm text-muted-foreground">Real products I have built and run myself, including Health Beauty Line and Voice Hisab Khata. They now have their own page.</p>
+              <a href="/projects" className="pressable-primary inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">View projects</a>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       <section id="demos" className="cv-auto-sm">
@@ -421,7 +429,7 @@ export default function Page() {
           <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
             <a href="#hero" data-smooth-scroll="hero" className="hover:text-primary underline-offset-4 hover:underline">Home</a>
             <a href="#about" data-smooth-scroll="about" className="hover:text-primary underline-offset-4 hover:underline">About</a>
-            <a href="#projects" data-smooth-scroll="projects" className="hover:text-primary underline-offset-4 hover:underline">Projects</a>
+            <a href="/projects" className="hover:text-primary underline-offset-4 hover:underline">Projects</a>
             <a href="#services" data-smooth-scroll="services" className="hover:text-primary underline-offset-4 hover:underline">Services</a>
             <a href="#pricing" data-smooth-scroll="pricing" className="hover:text-primary underline-offset-4 hover:underline">Pricing</a>
             <a href="#availability" data-smooth-scroll="availability" className="hover:text-primary underline-offset-4 hover:underline">Availability</a>

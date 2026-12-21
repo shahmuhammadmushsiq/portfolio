@@ -91,7 +91,7 @@ export const DATA = {
   }>,
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "/#projects", icon: FolderKanban, label: "Portfolio" },
+    { href: "/projects", icon: FolderKanban, label: "Portfolio" },
   ],
   contact: {
     email: "healthbeautylinexyz@gmail.com",

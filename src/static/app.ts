@@ -242,7 +242,7 @@ function initNavbar(): (() => void) | undefined {
     soundBtn.title = soundOn ? "Sound off" : "Sound on";
     soundBtn.setAttribute("aria-pressed", String(soundOn));
     soundBtn.classList.toggle("bg-white/10", soundOn);
-    soundBtn.classList.toggle("text-[#43C98A]", soundOn);
+    soundBtn.classList.toggle("text-[#38BDF8]", soundOn);
     soundBtn.innerHTML = soundOn ? VOLUME_2 : VOLUME_X;
   };
 
@@ -252,7 +252,7 @@ function initNavbar(): (() => void) | undefined {
       audio.loop = true;
       audio.preload = "auto";
     }
-    audio.volume = 0.015;
+    audio.volume = 0.12;
     if (soundOn) {
       playClick();
       audio.pause();
@@ -696,7 +696,10 @@ function initEnvelopeAndForms() {
         }
         if (status) status.textContent = "";
         try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 15000);
           const response = await fetch(endpoint, {
+            signal: controller.signal,
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -713,7 +716,10 @@ function initEnvelopeAndForms() {
               _captcha: "false",
             }),
           });
-          if (!response.ok) throw new Error("send failed");
+          clearTimeout(timer);
+          const result = await response.json().catch(() => null);
+          if (!response.ok || (result && result.success === false))
+            throw new Error("send failed");
           form.reset();
           if (status) {
             status.innerHTML =
