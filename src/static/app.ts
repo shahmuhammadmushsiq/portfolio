@@ -242,7 +242,7 @@ function initNavbar(): (() => void) | undefined {
     soundBtn.title = soundOn ? "Sound off" : "Sound on";
     soundBtn.setAttribute("aria-pressed", String(soundOn));
     soundBtn.classList.toggle("bg-white/10", soundOn);
-    soundBtn.classList.toggle("text-[#38BDF8]", soundOn);
+    soundBtn.classList.toggle("text-[#43C98A]", soundOn);
     soundBtn.innerHTML = soundOn ? VOLUME_2 : VOLUME_X;
   };
 
